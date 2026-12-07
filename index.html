@@ -1,364 +1,1563 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="kk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Химия — наука о превращениях</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Үш тірек</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Nunito:wght@700;800;900&display=swap">
 <style>
-/* VOICE: восторженный, но точный, как хороший учитель химии на открытом уроке
-   IDEA: страница ведёт себя как лабораторный опыт: вещества сталкиваются и превращаются по мере прокрутки
-   PICTURE: живая 3D-молекула бензола в первом экране, дальше атом, таблица и реакция, которые двигаются от скролла
-   COLOUR and TYPE: поле медного купороса #1d3fd6, белый, пламя натрия #ff8a1f; Unbounded + Manrope
-   LAYOUT: полноэкранные полосы, закреплённые сцены на широких экранах, на телефоне всё в одну колонку */
-:root{color-scheme:light dark;--bg:light-dark(#f5f6fb,#0b0e16);--ink:light-dark(#10142a,#eef0f8);--mute:light-dark(#545b78,#9aa2bf);--card:light-dark(#ffffff,#141a29);--line:light-dark(#dfe3ef,#232b40);--blue:#1d3fd6;--blue2:light-dark(#e6ebff,#16204a);--fire:#ff8a1f;--deep:#0d1a63}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
-h2{font-size:clamp(30px,4.6vw,52px);font-weight:800}
-h3{font-size:20px;font-weight:600}
-p{margin:0 0 1em;max-width:62ch}
-a{color:inherit}
-.band{padding:clamp(56px,9vw,128px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute)}
-/* progress + header */
-#bar{position:fixed;inset:0 0 auto;height:3px;background:var(--fire);transform-origin:0 50%;transform:scaleX(0);z-index:60}
-header{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:20px;padding:14px max(5vw,16px);color:#fff;transition:background .4s,color .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
-header.solid{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
-header.hide{transform:translateY(-100%)}
-.logo{font:800 18px Unbounded,sans-serif;text-decoration:none;display:flex;gap:8px;align-items:center}
-.logo i{width:12px;height:12px;border-radius:50%;background:var(--fire);box-shadow:0 0 0 4px color-mix(in srgb,var(--fire) 30%,transparent)}
-nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
-nav a{text-decoration:none;padding:10px 14px;border-radius:99px;font-weight:500;font-size:15px;transition:background .3s}
-nav a:hover,nav a:focus-visible{background:color-mix(in srgb,currentColor 12%,transparent)}
-@media(max-width:760px){nav{display:none}}
+/* Layout: one narrow reading column, sticky tab bar, one view at a time. Three-point motif (child, parent, teacher) drawn as a triangle. */
+:root {
+  --bg: #F2F6F7;
+  --surface: #FFFFFF;
+  --ink: #0E2530;
+  --muted: #4C6470;
+  --line: #D5E1E6;
+  --accent: #0B7F99;
+  --accent-ink: #FFFFFF;
+  --gold: #D9951A;
+  --gold-soft: #FBF0D2;
+  --ok: #1F8A5B;
+  --font-display: "Nunito", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B1A21; --surface: #12262F; --ink: #E8F1F4; --muted: #9DB4BE; --line: #223A45;
+    --accent: #4FC1DA; --accent-ink: #06222B; --gold: #F0BE4B; --gold-soft: #2C2713; --ok: #4FC796;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B1A21; --surface: #12262F; --ink: #E8F1F4; --muted: #9DB4BE; --line: #223A45;
+  --accent: #4FC1DA; --accent-ink: #06222B; --gold: #F0BE4B; --gold-soft: #2C2713; --ok: #4FC796;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--font-body); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.6rem, 11vw, 4.2rem); font-weight: 900; letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.6rem, 6vw, 2.1rem); font-weight: 800; }
+h3 { font-size: 1.15rem; font-weight: 800; }
+p { margin: 0; }
+a { color: var(--accent); }
+.gut { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.col { max-width: 720px; margin: 0 auto; }
+
+/* tab bar */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 15; background: var(--bg); border-bottom: 1px solid var(--line); }
+.bar .col { display: flex; align-items: center; gap: 12px; padding-block: 10px; }
+.brand { font-family: var(--font-display); font-weight: 900; font-size: 1.15rem; white-space: nowrap; }
+.tabs { display: flex; gap: 6px; overflow-x: auto; min-width: 0; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 0.9rem; padding: 7px 12px; border-radius: 999px; white-space: nowrap; border: 1px solid transparent; }
+.tabs a[aria-current="page"] { background: var(--ink); color: var(--bg); }
+.tabs a:focus-visible, .btn:focus-visible, .opt:focus-visible, summary:focus-visible, textarea:focus-visible, input:focus-visible, .chip:focus-visible, .check:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+.view { padding-block: 28px 56px; display: flex; flex-direction: column; gap: 24px; }
+.view[hidden] { display: none; }
+.lead { color: var(--muted); font-size: 1.05rem; max-width: 56ch; }
+
 /* hero */
-.hero{position:relative;min-height:100svh;background:radial-gradient(120% 90% at 75% 40%,#3a5cff 0,var(--blue) 40%,var(--deep) 100%);color:#fff;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:24px;padding:110px max(5vw,16px) 64px;overflow:hidden}
-.hero h1{font-size:clamp(34px,5.5vw,88px);font-weight:800;letter-spacing:-.02em}
-.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em}
-.hero h1 .w span{display:inline-block;transform:translateY(110%);transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
-.ready .hero h1 .w span{transform:none}
-.hero p{font-size:clamp(17px,1.5vw,20px);color:#dfe5ff;margin-top:26px;opacity:0;transform:translateY(20px);transition:1s .6s cubic-bezier(.16,1,.3,1)}
-.ready .hero p,.ready .hero .cta{opacity:1;transform:none}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;opacity:0;transform:translateY(20px);transition:1s .8s cubic-bezier(.16,1,.3,1)}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:99px;background:var(--fire);color:#1a0d00;font-weight:700;text-decoration:none;border:0;font-size:16px;cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
-.btn:hover{box-shadow:0 14px 40px -10px var(--fire)}
-.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff80}
-.btn:focus-visible,nav a:focus-visible,.el:focus-visible{outline:3px solid var(--fire);outline-offset:3px}
-.fig{position:relative;height:min(68vh,620px)}
-.fig canvas{position:absolute;inset:0;width:100%;height:100%}
-.hint{position:absolute;bottom:22px;left:50%;translate:-50% 0;font-size:13px;color:#c8d1ff;display:flex;flex-direction:column;align-items:center;gap:8px}
-.hint i{width:1.5px;height:38px;background:linear-gradient(#fff,transparent);animation:drip 2s infinite}
-@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@media(max-width:860px){.hero h1{font-size:clamp(30px,9vw,72px)}.hero{grid-template-columns:1fr;padding-top:96px}.fig{height:46vh;order:-1}}
-/* marquee */
-.marq{background:var(--fire);color:#1a0d00;overflow:hidden;padding:18px 0;font:600 clamp(18px,2.4vw,28px) Unbounded,sans-serif;white-space:nowrap}
-.marq div{display:inline-flex;gap:48px;padding-right:48px;animation:mq 38s linear infinite}
-@keyframes mq{to{transform:translateX(-100%)}}
-/* reveal */
-.rv{opacity:0;transform:translateY(46px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
-.rv.in{opacity:1;transform:none}
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:48px;background:var(--line);border-radius:24px;overflow:hidden}
-.stats div{background:var(--card);padding:28px}
-.stats b{display:block;font:800 clamp(36px,5vw,64px) Unbounded,sans-serif;color:var(--blue)}
-:root:not([data-theme=light]) .stats b{color:light-dark(var(--blue),#7d95ff)}
-@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}}
-/* atom pinned scene */
-.pin{height:320vh;position:relative}
-.stage{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:40px;padding:80px max(5vw,16px) 40px;max-width:1340px;margin:0 auto}
-.steps{position:relative;min-height:300px}
-.step{position:absolute;inset:0;opacity:0;transform:translateY(30px);transition:.7s cubic-bezier(.16,1,.3,1)}
-.step.on{opacity:1;transform:none}
-.step small{display:block;color:var(--fire);font-weight:700;margin-bottom:14px}
-.step h2{margin-bottom:20px}
-.dots{display:flex;gap:8px;margin-top:8px}
-.dots i{width:28px;height:4px;border-radius:4px;background:var(--line);transition:background .4s}
-.dots i.on{background:var(--fire)}
-#atom{width:100%;height:auto;max-height:76vh;overflow:visible}
-@media(max-width:860px){.pin{height:auto}.stage{position:relative;height:auto;grid-template-columns:1fr}.steps{min-height:0}.step{position:relative;opacity:1;transform:none;margin-bottom:36px}.dots{display:none}}
-/* periodic table */
-.ptab{background:var(--blue2)}
-.tbl-wrap{overflow-x:auto;margin-top:40px;padding-bottom:8px}
-.tbl{display:grid;grid-template-columns:repeat(18,minmax(38px,1fr));gap:4px;min-width:760px}
-.el{aspect-ratio:1/1.1;border:0;border-radius:8px;background:var(--card);color:var(--ink);font:600 clamp(12px,1.25vw,17px) Unbounded,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;position:relative;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,opacity .4s;padding:0;opacity:0;transform:scale(.6)}
-.el.in{opacity:1;transform:none}
-.el small{font:500 9px Manrope,sans-serif;opacity:.6;position:absolute;top:3px;left:5px}
-.el:hover,.el.sel{transform:scale(1.18);z-index:2;box-shadow:0 12px 30px -8px #0005}
-.el::after{content:"";position:absolute;inset:auto 6px 4px;height:3px;border-radius:3px;background:var(--c)}
-.gap{grid-column:span 1}
-.tbl .sep{grid-column:1/-1;height:10px}
-.dim .el:not(.match){opacity:.18}
-.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.legend button{border:0;background:var(--card);color:var(--ink);padding:10px 14px;border-radius:99px;font:500 14px Manrope,sans-serif;display:flex;align-items:center;gap:8px;cursor:pointer;min-height:44px}
-.legend button i{width:10px;height:10px;border-radius:50%;background:var(--c)}
-.legend button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
-.info{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;margin-top:28px;background:var(--card);border-radius:24px;padding:26px}
-.big{width:130px;height:140px;border-radius:20px;background:var(--c,var(--blue));color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;font:800 52px Unbounded,sans-serif;position:relative}
-.big small{position:absolute;top:10px;left:14px;font:600 15px Manrope,sans-serif}
-.info dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px 24px;margin:0}
-.info dt{font-size:13px;color:var(--mute)}.info dd{margin:0;font-weight:700;font-size:18px}
-@media(max-width:560px){.info{grid-template-columns:1fr}}
-/* reaction */
-.react{background:var(--deep);color:#fff}
-.react .pin{height:260vh}
-.react .stage{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
-.react .lead{color:#c3cbf5}
-.eq{font:600 clamp(20px,2.6vw,32px) Unbounded,sans-serif;margin:24px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
-.eq span{transition:color .5s,opacity .5s;opacity:.35}
-.eq span.on{opacity:1;color:var(--fire)}
-#rx{width:100%;height:auto}
-.meter{height:6px;border-radius:6px;background:#ffffff22;overflow:hidden;max-width:360px}
-.meter i{display:block;height:100%;background:var(--fire);width:0}
-@media(max-width:860px){.react .pin{height:200vh}.react .stage{position:sticky;height:100svh;grid-template-columns:1fr;gap:10px;padding-top:70px}}
-/* branches */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:44px}
-.card{background:var(--card);border-radius:24px;padding:30px;position:relative;overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.card svg{width:64px;height:64px;margin-bottom:22px}
-.card p{color:var(--mute);margin:12px 0 0}
-.card:hover{transform:translateY(-8px)}
-.card::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:radial-gradient(var(--fire),transparent 70%);opacity:0;left:var(--mx,50%);top:var(--my,50%);translate:-50% -50%;transition:opacity .4s;pointer-events:none}
-.card:hover::before{opacity:.22}
-/* experiments */
-.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;margin-top:44px}
-.ex{border-radius:28px;padding:30px;color:#fff;background:var(--g);min-height:340px;display:flex;flex-direction:column}
-.ex code{font:600 14px Manrope,sans-serif;background:#0003;border-radius:10px;padding:8px 12px;margin:16px 0;align-self:flex-start;overflow-wrap:anywhere}
-.ex ol{margin:0;padding-left:20px;line-height:1.7}
-.ex p{color:#ffffffd0;margin-top:auto;padding-top:16px;font-size:15px}
-.note{margin-top:22px;font-size:14px;color:var(--mute)}
-/* footer */
-footer{background:var(--blue);color:#fff;text-align:center}
-footer h2{font-size:clamp(36px,7vw,96px)}
-footer p{margin:22px auto;color:#dfe5ff}
-.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:70px;font-size:14px;color:#c8d1ff;border-top:1px solid #ffffff30;padding-top:24px}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.el{opacity:1;transform:none}.hero h1 .w span,.hero p,.cta{transform:none;opacity:1}html{scroll-behavior:auto}}
+.hero { display: grid; gap: 20px; }
+.hero .tri { width: 100%; max-width: 340px; margin: 0 auto; display: block; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { font: 700 1rem var(--font-body); border: 2px solid var(--ink); background: var(--ink); color: var(--bg); padding: 12px 20px; border-radius: 10px; cursor: pointer; text-decoration: none; display: inline-block; }
+.btn.alt { background: transparent; color: var(--ink); }
+.btn.gold { background: var(--gold); border-color: var(--gold); color: #1B1405; }
+.btn:active { transform: translateY(1px); }
+
+.rules { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: grid; gap: 12px; }
+.rules ol { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
+.rules li::marker { color: var(--gold); font-weight: 800; }
+
+.three { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.pick { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; text-decoration: none; color: var(--ink); display: grid; gap: 6px; align-content: start; }
+.pick span { color: var(--muted); font-size: 0.92rem; }
+.pick strong { font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; }
+
+/* quiz */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: grid; gap: 16px; }
+.meter { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--accent); width: 0; transition: width .3s; }
+.qno { color: var(--muted); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.opts { display: grid; gap: 10px; }
+.opt { text-align: left; font: 500 1rem/1.45 var(--font-body); color: var(--ink); background: var(--bg); border: 2px solid var(--line); border-radius: 10px; padding: 14px 16px; cursor: pointer; }
+.opt:hover { border-color: var(--accent); }
+.res h3 { font-size: 1.6rem; }
+.bars { display: grid; gap: 10px; }
+.bar-row { display: grid; grid-template-columns: 110px 1fr 44px; gap: 10px; align-items: center; font-size: 0.9rem; }
+.bar-row b { font-variant-numeric: tabular-nums; text-align: right; }
+.track { height: 12px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.track i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+.track i.top { background: var(--gold); }
+.tips { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.note { font-size: 0.85rem; color: var(--muted); }
+
+/* games */
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+summary { cursor: pointer; padding: 16px 18px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-family: var(--font-display); font-weight: 900; font-size: 1.4rem; color: var(--accent); flex: none; }
+details[open] summary::after { content: "–"; }
+.vs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+.vs > div { padding: 16px 18px; display: grid; gap: 8px; align-content: start; }
+.vs > div + div { border-left: 1px solid var(--line); }
+@media (max-width: 560px) { .vs > div + div { border-left: 0; border-top: 1px solid var(--line); } }
+.tag { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+.tag.bad { color: var(--gold); }
+.tag.good { color: var(--ok); }
+.said { font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; line-height: 1.3; }
+.heard { font-size: 0.92rem; color: var(--muted); }
+.heard b { color: var(--ink); }
+label { font-weight: 600; font-size: 0.92rem; display: block; margin-bottom: 6px; }
+input[type="text"], textarea { width: 100%; font: 400 1rem/1.5 var(--font-body); color: var(--ink); background: var(--bg); border: 2px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+textarea { min-height: 150px; resize: vertical; }
+.steps { display: grid; gap: 10px; }
+.steps div { background: var(--gold-soft); border-radius: 10px; padding: 12px 14px; }
+.steps small { display: block; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; font-size: 0.72rem; color: var(--muted); margin-bottom: 2px; }
+
+/* challenge */
+.days { display: grid; gap: 10px; padding: 0; margin: 0; list-style: none; }
+.check { display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: start; width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; cursor: pointer; font: inherit; color: var(--ink); }
+.box { width: 34px; height: 34px; border-radius: 10px; border: 2px solid var(--line); display: grid; place-items: center; font-family: var(--font-display); font-weight: 900; color: var(--muted); }
+.check[aria-pressed="true"] { border-color: var(--ok); }
+.check[aria-pressed="true"] .box { background: var(--ok); border-color: var(--ok); color: #fff; }
+.check[aria-pressed="true"] strong { text-decoration: line-through; text-decoration-color: var(--ok); }
+.check strong { display: block; font-family: var(--font-display); font-weight: 800; }
+.check span.s { color: var(--muted); font-size: 0.9rem; }
+.check em { font-style: normal; font-size: 0.78rem; font-weight: 700; color: var(--accent); }
+.done { background: var(--gold-soft); border: 2px solid var(--gold); border-radius: 14px; padding: 18px; }
+
+/* letter */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: 600 0.85rem var(--font-body); background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; cursor: pointer; }
+.chip:hover { border-color: var(--accent); }
+.letter { background: var(--gold-soft); border: 1px solid var(--gold); border-radius: 6px; padding: 24px 22px 20px; display: grid; gap: 14px; box-shadow: 0 1px 0 var(--gold); position: relative; }
+.letter .to { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; }
+.letter .body { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1.05rem; line-height: 1.7; min-height: 4em; }
+.letter .from { text-align: right; font-weight: 600; }
+.letter .dt { font-size: 0.8rem; color: var(--muted); }
+.letter .ph { color: var(--muted); }
+.foot { color: var(--muted); font-size: 0.85rem; padding-block: 24px 40px; border-top: 1px solid var(--line); }
+/* ===== modern pass ===== */
+:root { --glow1: #BFE9F2; --glow2: #FBE3AE; --shadow: 0 1px 2px rgba(14,37,48,.06), 0 10px 30px -12px rgba(14,37,48,.22); --r: 22px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --glow1: #0E3A47; --glow2: #3A2E0E; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 32px -12px rgba(0,0,0,.7); } }
+:root[data-theme="dark"] { --glow1: #0E3A47; --glow2: #3A2E0E; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 32px -12px rgba(0,0,0,.7); }
+body { background: radial-gradient(60% 40% at 90% -5%, var(--glow1), transparent 70%), radial-gradient(50% 35% at 0% 20%, var(--glow2), transparent 70%), var(--bg); background-attachment: fixed; }
+.bar { background: color-mix(in srgb, var(--bg) 72%, transparent); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
+.tabs a { transition: background .2s, color .2s; }
+.tabs a[aria-current="page"] { background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--gold))); color: var(--accent-ink); box-shadow: 0 6px 16px -6px var(--accent); }
+h1 { background: linear-gradient(120deg, var(--ink) 30%, var(--accent) 75%, var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .08em; }
+.card, .rules, .pick, details, .check, .letter { border-radius: var(--r); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--line) 60%, transparent); }
+.card, .rules, .pick, details, .check { background: color-mix(in srgb, var(--surface) 86%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.pick, .check, .opt, .chip, .btn { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.pick:hover, .check:hover { transform: translateY(-3px); }
+.opt { border-radius: 16px; background: var(--surface); }
+.opt:hover { transform: translateX(4px); box-shadow: 0 8px 20px -10px var(--accent); }
+.btn { border-radius: 999px; padding: 14px 24px; }
+.btn.gold { background: linear-gradient(135deg, #F2B544, var(--gold)); box-shadow: 0 10px 24px -10px var(--gold); }
+.btn.gold:hover { transform: translateY(-2px); }
+.meter { height: 10px; } .meter i { background: linear-gradient(90deg, var(--accent), var(--gold)); }
+.track i { background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 60%, #fff)); } .track i.top { background: linear-gradient(90deg, var(--gold), #F2B544); }
+.hero .tri { filter: drop-shadow(0 18px 24px rgba(14,37,48,.18)); animation: floaty 6s ease-in-out infinite; }
+.view:not([hidden]) > * { animation: rise .5s cubic-bezier(.2,.7,.2,1) both; }
+.view:not([hidden]) > *:nth-child(2) { animation-delay: .06s; } .view:not([hidden]) > *:nth-child(3) { animation-delay: .12s; } .view:not([hidden]) > *:nth-child(4) { animation-delay: .18s; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes floaty { 50% { transform: translateY(-8px); } }
+.letter { background: linear-gradient(160deg, var(--gold-soft), color-mix(in srgb, var(--gold-soft) 70%, var(--surface))); border-radius: 18px; transform: rotate(-.6deg); }
+.done { border-radius: var(--r); animation: pop .5s cubic-bezier(.3,1.6,.5,1); }
+@keyframes pop { from { transform: scale(.9); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (max-width: 640px) {
+  .bar { top: auto; bottom: 0; border-bottom: 0; border-top: 1px solid color-mix(in srgb, var(--line) 70%, transparent); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .bar .col { padding-block: 8px; } .brand { display: none; } .tabs { width: 100%; justify-content: space-between; }
+  .tabs a { flex: 1; text-align: center; padding: 10px 6px; font-size: .85rem; }
+  .view { padding-bottom: 96px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+/* ===== 3D + presentation pass =====
+   VOICE: warm, calm, made for a school hall projector and a parent's phone.
+   IDEA: a small stage where a child stands on the triangle of three pillars.
+   PICTURE: an interactive 3D child that reacts to the words adults say.
+   COLOUR and TYPE: existing teal, ink and gold; Nunito titles, Inter body.
+   LAYOUT: title, stage, words panel, then the pillars, rules and sections. */
+:root { --sky1: #DDF2F7; --sky2: #FBF1DA; --floor: #FFFFFF; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --sky1: #10323D; --sky2: #2A2414; --floor: #1A3540; } }
+:root[data-theme="dark"] { --sky1: #10323D; --sky2: #2A2414; --floor: #1A3540; }
+.col { max-width: 860px; }
+.brand { display: flex; align-items: center; gap: 8px; }
+.brand svg { width: 26px; height: 24px; flex: none; }
+.fs { margin-left: auto; font: 600 .85rem var(--font-body); color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; cursor: pointer; white-space: nowrap; }
+.fs:hover { color: var(--ink); border-color: var(--accent); }
+.fs:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.intro { display: grid; gap: 12px; }
+.kicker { color: var(--accent); font-weight: 700; font-size: .95rem; }
+.stage { position: relative; margin: 0; height: clamp(380px, 64vw, 540px); border-radius: 28px; overflow: hidden; box-shadow: var(--shadow); cursor: grab; touch-action: pan-y; user-select: none;
+  background: radial-gradient(70% 60% at 50% 30%, color-mix(in srgb, var(--sky2) 80%, #fff 20%), transparent 72%), linear-gradient(180deg, var(--sky1), var(--sky2)); border: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
+.stage:active { cursor: grabbing; }
+.stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, #5d6e78, #8f9aa0); opacity: calc(var(--sad, 0) * .45); transition: opacity .6s; mix-blend-mode: multiply; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.stage .hint { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 2; font-size: .8rem; font-weight: 600; color: var(--muted); background: color-mix(in srgb, var(--surface) 82%, transparent); padding: 6px 12px; border-radius: 999px; white-space: nowrap; max-width: calc(100% - 24px); overflow: hidden; text-overflow: ellipsis; }
+.stage .load { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; color: var(--muted); z-index: 1; }
+.stage .load[hidden] { display: none; }
+.words { gap: 18px; }
+.mood { display: grid; gap: 8px; }
+.mood-top { display: flex; justify-content: space-between; font-weight: 700; }
+.mood-top b { font-variant-numeric: tabular-nums; }
+.say { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.say .chips { margin-top: 8px; }
+.say .chip { min-height: 40px; text-align: left; }
+#sayGood .chip:hover { border-color: var(--ok); }
+#sayBad .chip:hover { border-color: var(--gold); }
+.heardbox { background: var(--gold-soft); border-radius: 16px; padding: 14px 16px; font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; line-height: 1.35; }
+.heardbox small { display: block; font: 600 .85rem var(--font-body); color: var(--muted); margin-bottom: 2px; }
+.pillars { grid-template-columns: minmax(0, 260px) minmax(0, 1fr); align-items: center; gap: 24px; }
+.pillars .tri { width: 100%; max-width: 260px; margin: 0 auto; display: block; filter: drop-shadow(0 14px 20px rgba(14,37,48,.16)); }
+.pl { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.pl li { display: grid; grid-template-columns: 14px 1fr; gap: 10px; align-items: start; }
+.pl i { width: 14px; height: 14px; border-radius: 50%; margin-top: 5px; }
+@media (max-width: 600px) { .pillars { grid-template-columns: minmax(0, 1fr); } .pillars .tri { max-width: 220px; } .fs { display: none; } }
+.foot { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: space-between; }
+.stage::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(55% 50% at 50% 40%, #FFE7A3, transparent 70%); opacity: calc(var(--joy, 0) * .7); transition: opacity .6s; }
+.kind { position: absolute; top: 12px; left: 12px; z-index: 3; display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: color-mix(in srgb, var(--surface) 85%, transparent); box-shadow: var(--shadow); }
+.kind button { font: 700 .85rem var(--font-body); border: 0; border-radius: 999px; padding: 8px 12px; min-height: 36px; background: transparent; color: var(--muted); cursor: pointer; }
+.kind button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.kind button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.feel { position: absolute; top: 12px; right: 12px; z-index: 3; font: 800 .95rem var(--font-display); padding: 8px 14px; border-radius: 999px; background: var(--ok); color: #fff; transition: background .4s; box-shadow: var(--shadow); }
+.feel.down { background: #6B7A83; }
+.bubble { position: absolute; z-index: 3; left: 50%; top: 62px; transform: translateX(-50%); width: max-content; max-width: min(88%, 440px); background: var(--surface); color: var(--ink); border-radius: 20px; padding: 10px 18px 12px; box-shadow: var(--shadow); text-align: center; font: 800 clamp(1.05rem, 2.6vw, 1.35rem)/1.3 var(--font-display); border: 3px solid var(--ok); animation: pop .45s cubic-bezier(.3,1.6,.5,1); }
+.bubble.down { border-color: #8A979E; }
+.bubble small { display: block; font: 600 .78rem var(--font-body); color: var(--muted); }
+.bubble[hidden] { display: none; }
+@media (max-width: 600px) { .feel { top: auto; bottom: 52px; right: 12px; } .bubble { top: 60px; } }
+/* ===== motion pass: intro, aurora, reveals, transitions, micro-interactions ===== */
+
+body { overflow-x: clip; }
+.aurora { position: fixed; inset: -10vmax; z-index: -1; pointer-events: none; filter: blur(70px) saturate(1.2); opacity: .75; }
+.aurora i { position: absolute; width: 46vmax; height: 46vmax; border-radius: 50%; mix-blend-mode: multiply; animation: drift 22s ease-in-out infinite alternate; }
+.aurora i:nth-child(1) { background: var(--glow1); left: 55%; top: 0; }
+.aurora i:nth-child(2) { background: var(--glow2); left: 0; top: 25%; animation-duration: 28s; animation-delay: -6s; }
+.aurora i:nth-child(3) { background: color-mix(in srgb, var(--accent) 22%, transparent); left: 35%; top: 55%; animation-duration: 34s; animation-delay: -12s; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .aurora i { mix-blend-mode: screen; } }
+:root[data-theme="dark"] .aurora i { mix-blend-mode: screen; }
+@keyframes drift { 33% { transform: translate(8vmax, 6vmax) scale(1.15); } 66% { transform: translate(-6vmax, 10vmax) scale(.9); } 100% { transform: translate(4vmax, -6vmax) scale(1.08); } }
+
+.progress { position: fixed; left: 0; right: 0; top: 0; height: 3px; z-index: 30; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--accent), var(--gold)); pointer-events: none; }
+
+/* intro */
+.intro-screen { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: var(--bg); transition: clip-path 1s cubic-bezier(.77,0,.18,1); clip-path: inset(0 0 0 0); }
+.intro-screen.out { clip-path: inset(0 0 100% 0); }
+.intro-screen svg { width: min(220px, 50vw); overflow: visible; }
+.intro-screen polygon { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; stroke-dasharray: 700; stroke-dashoffset: 700; animation: draw 1.1s .1s cubic-bezier(.65,0,.35,1) forwards; }
+.intro-screen circle { transform-box: fill-box; transform-origin: center; transform: scale(0); animation: popIn .6s cubic-bezier(.3,1.7,.5,1) forwards; }
+.intro-screen circle:nth-of-type(1) { animation-delay: .55s; } .intro-screen circle:nth-of-type(2) { animation-delay: .7s; } .intro-screen circle:nth-of-type(3) { animation-delay: .85s; }
+.intro-screen .w { font: 900 clamp(1.6rem, 6vw, 2.6rem) var(--font-display); text-align: center; margin-top: 18px; overflow: hidden; }
+.intro-screen .w span { display: inline-block; transform: translateY(110%); animation: up .8s 1s cubic-bezier(.2,.8,.2,1) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes popIn { to { transform: scale(1); } }
+@keyframes up { to { transform: none; } }
+
+/* hero title: letters rise from a mask */
+#home h1 { background: none; color: var(--ink); -webkit-text-fill-color: currentColor; font-size: clamp(3.2rem, 13vw, 6.4rem); letter-spacing: -.02em; line-height: 1; }
+.split .wd { display: inline-block; overflow: hidden; padding-bottom: .08em; vertical-align: top; }
+.split .ch { display: inline-block; transform: translateY(105%) rotate(6deg); transition: transform .9s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i) * 45ms + 150ms); }
+.split.in .ch { transform: none; }
+.kicker, #home .lead { transition: opacity .8s, transform .8s cubic-bezier(.2,.8,.2,1); }
+body.loading .kicker, body.loading #home .lead { opacity: 0; transform: translateY(16px); }
+#home .lead { transition-delay: .45s; }
+.stage { transition: transform 1.2s cubic-bezier(.2,.8,.2,1), clip-path 1.2s cubic-bezier(.2,.8,.2,1), opacity 1s; clip-path: inset(0 0 0 0 round 28px); }
+body.loading .stage { transform: scale(.94) translateY(30px); clip-path: inset(8% 6% 8% 6% round 40px); opacity: 0; }
+
+/* reveal on scroll */
+.view:not([hidden]) > * { animation: none; }
+.rv { opacity: 0; transform: translateY(42px) scale(.98); filter: blur(6px); transition: opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1), filter .9s; transition-delay: var(--d, 0ms); }
+.rv.in { opacity: 1; transform: none; filter: none; }
+
+/* marquee band of values */
+.marq { overflow: hidden; margin-inline: calc(50% - 50vw); padding-block: 6px; -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.marq div { display: flex; width: max-content; gap: 0; animation: marq 38s linear infinite; }
+.marq span { font: 900 clamp(2.2rem, 7vw, 4.4rem)/1.1 var(--font-display); white-space: nowrap; padding-inline: .4em; color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--ink) 55%, transparent); }
+.marq span:nth-child(3n+1) { color: var(--ink); -webkit-text-stroke: 0; }
+.marq span:nth-child(3n+2) { -webkit-text-stroke-color: var(--accent); }
+.marq b { color: var(--gold); padding-inline: .2em; }
+@keyframes marq { to { transform: translateX(-50%); } }
+
+/* sliding tab pill */
+.tabs { position: relative; }
+.tabs .pill { position: absolute; top: 0; left: 0; height: 100%; border-radius: 999px; background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--gold))); box-shadow: 0 6px 16px -6px var(--accent); transition: transform .55s cubic-bezier(.5,1.6,.4,1), width .55s cubic-bezier(.5,1.6,.4,1); z-index: 0; pointer-events: none; }
+.tabs.has-pill a { position: relative; z-index: 1; }
+.tabs.has-pill a[aria-current="page"] { background: transparent; box-shadow: none; }
+
+/* cursor light and tilt */
+.card, .rules, .pick, .check, details { background-image: radial-gradient(420px circle at var(--mx, -999px) var(--my, -999px), color-mix(in srgb, var(--accent) 12%, transparent), transparent 45%); }
+.pick { transform-style: preserve-3d; will-change: transform; }
+.pick strong { transform: translateZ(30px); }
+.btn { will-change: transform; }
+
+/* animated triangle */
+.pillars .tri polygon { stroke-dasharray: 720; stroke-dashoffset: 720; transition: stroke-dashoffset 1.6s cubic-bezier(.65,0,.35,1) .2s; }
+.pillars.in .tri polygon { stroke-dashoffset: 0; }
+.pillars .tri circle { transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform .7s cubic-bezier(.3,1.7,.5,1); }
+.pillars.in .tri circle { transform: scale(1); }
+.pillars.in .tri circle:nth-of-type(1) { transition-delay: .9s; } .pillars.in .tri circle:nth-of-type(2) { transition-delay: 1.05s; } .pillars.in .tri circle:nth-of-type(3) { transition-delay: 1.2s; }
+.pillars.in .tri circle { animation: beat 3.2s 2s ease-in-out infinite; }
+@keyframes beat { 50% { transform: scale(1.08); } }
+.pl li { opacity: 0; transform: translateX(-20px); transition: .7s cubic-bezier(.2,.8,.2,1); }
+.pillars.in .pl li { opacity: 1; transform: none; }
+.pillars.in .pl li:nth-child(2) { transition-delay: .12s; } .pillars.in .pl li:nth-child(3) { transition-delay: .24s; }
+
+/* staggered lists that render on the fly */
+.opts .opt, .days li, .chips .chip, .steps div { animation: rise .6s cubic-bezier(.2,.8,.2,1) both; }
+.opts .opt:nth-child(2), .days li:nth-child(2), .chips .chip:nth-child(2), .steps div:nth-child(2) { animation-delay: .07s; }
+.opts .opt:nth-child(3), .days li:nth-child(3), .chips .chip:nth-child(3), .steps div:nth-child(3) { animation-delay: .14s; }
+.days li:nth-child(4), .chips .chip:nth-child(4) { animation-delay: .21s; } .days li:nth-child(5), .chips .chip:nth-child(5) { animation-delay: .28s; }
+.days li:nth-child(6) { animation-delay: .35s; } .days li:nth-child(7) { animation-delay: .42s; }
+.check[aria-pressed="true"] .box { animation: pop .45s cubic-bezier(.3,1.7,.5,1); }
+.chip:active, .opt:active { transform: scale(.97); }
+.meter i, #moodI { transition: width .8s cubic-bezier(.3,1.4,.4,1); }
+details > .vs { animation: rise .5s cubic-bezier(.2,.8,.2,1); }
+.res { animation: rise .7s cubic-bezier(.2,.8,.2,1) both; }
+.track i { animation: grow 1.1s .2s cubic-bezier(.2,.8,.2,1) both; transform-origin: 0 50%; }
+@keyframes grow { from { transform: scaleX(0); } }
+
+/* page transitions between sections */
+@view-transition { navigation: none; }
+.bar { view-transition-name: bar; }
+::view-transition-old(root) { animation: vtOut .45s cubic-bezier(.7,0,.84,0) both; }
+::view-transition-new(root) { animation: vtIn .7s .1s cubic-bezier(.16,1,.3,1) both; }
+@keyframes vtOut { to { opacity: 0; transform: translateY(-24px) scale(.98); filter: blur(8px); } }
+@keyframes vtIn { from { opacity: 0; transform: translateY(40px); clip-path: inset(10% 0 0 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .rv, .split .ch, .stage, body.loading .stage, body.loading .kicker, body.loading #home .lead { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; }
+  .intro-screen, .aurora { display: none; }
+  .pillars .tri polygon { stroke-dashoffset: 0; } .pillars .tri circle, .pl li { transform: none; opacity: 1; }
+}
+/* ===== new sections ===== */
+.tabs { flex: 1; }
+.clock { position: relative; height: 54px; border-radius: 14px; overflow: hidden; display: flex; background: var(--line); }
+.clock i { height: 100%; position: relative; transition: flex-grow .6s cubic-bezier(.2,.8,.2,1); border-right: 1px solid color-mix(in srgb, var(--surface) 60%, transparent); }
+.clock i:last-child { border-right: 0; }
+.clock .ticks { position: absolute; inset: auto 0 0 0; display: flex; justify-content: space-between; padding: 0 6px 3px; font: 700 .72rem var(--font-body); color: #fff; mix-blend-mode: difference; pointer-events: none; }
+.rt-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .85rem; color: var(--muted); }
+.rt-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.rt-legend i { width: 12px; height: 12px; border-radius: 4px; }
+.rt-checks { display: grid; gap: 8px; }
+.rt-checks div { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; padding: 10px 12px; border-radius: 12px; background: var(--bg); }
+.rt-checks b.ok, .rt-checks b.warn { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-family: var(--font-display); }
+.rt-checks b.ok { background: var(--ok); } .rt-checks b.warn { background: var(--gold); color: #1B1405; }
+.rt-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.rt-list li { display: grid; grid-template-columns: 10px 112px minmax(0, 1fr) 44px; gap: 10px; align-items: center; background: var(--bg); border-radius: 14px; padding: 6px 6px 6px 10px; animation: rise .4s cubic-bezier(.2,.8,.2,1) both; }
+.rt-list li > i { width: 10px; height: 34px; border-radius: 6px; }
+.rt-list input { padding: 8px 10px; background: var(--surface); }
+.rt-list input[type="time"] { font-variant-numeric: tabular-nums; }
+.rt-del { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font: 800 1.2rem var(--font-display); cursor: pointer; }
+.rt-del:hover { color: var(--ink); border-color: var(--gold); }
+@media (max-width: 520px) { .rt-list li { grid-template-columns: 8px 96px minmax(0, 1fr) 44px; gap: 6px; } }
+
+.sheet { background: #fff; color: #0E2530; border-radius: 6px; padding: clamp(20px, 4vw, 40px); box-shadow: 0 30px 60px -30px rgba(14,37,48,.45), 0 2px 6px rgba(14,37,48,.08); display: grid; gap: 22px; transform: rotate(-.4deg); }
+.sheet h3 { font-size: 1.05rem; margin-bottom: 8px; color: #0B7F99; }
+.sheet ol, .sheet ul { margin: 0; padding-left: 1.2em; display: grid; gap: 5px; font-size: .95rem; }
+.sheet-h { display: flex; align-items: center; gap: 12px; border-bottom: 2px solid #0E2530; padding-bottom: 14px; }
+.sheet-h svg { width: 44px; height: 40px; --gold-soft: #FBF0D2; --ink: #0E2530; --accent: #0B7F99; --gold: #D9951A; }
+.sheet-h b { display: block; font: 900 1.6rem/1 var(--font-display); }
+.sheet-h span { color: #4C6470; font-size: .9rem; }
+.sheet-g { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 22px 28px; }
+.swap { list-style: none; padding: 0 !important; }
+.swap s { display: block; color: #9a6a12; text-decoration-color: #D9951A; }
+.sheet-f { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px 28px; border-top: 1px dashed #A9BBC2; padding-top: 14px; font-size: .9rem; color: #4C6470; }
+.blank { display: inline-block; min-width: 10em; border-bottom: 1px solid #A9BBC2; height: 1em; vertical-align: baseline; }
+
+.stars { display: flex; gap: 8px; margin-top: 8px; }
+.stars button { width: 52px; height: 52px; border-radius: 14px; border: 2px solid var(--line); background: var(--bg); cursor: pointer; display: grid; place-items: center; transition: transform .2s, border-color .2s, background .2s; }
+.stars button svg { width: 28px; height: 28px; fill: var(--line); transition: fill .2s, transform .3s cubic-bezier(.3,1.7,.5,1); }
+.stars button.on { border-color: var(--gold); background: var(--gold-soft); }
+.stars button.on svg { fill: var(--gold); transform: scale(1.12) rotate(-8deg); }
+.stars button:hover { transform: translateY(-2px); }
+.stars button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+.qr-ov { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 20px; background: color-mix(in srgb, var(--bg) 70%, transparent); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); animation: fadeIn .4s both; }
+.qr-ov[hidden] { display: none; }
+.qr-card { background: var(--surface); border-radius: 32px; box-shadow: var(--shadow); padding: clamp(20px, 4vw, 44px); display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 340px); gap: 32px; align-items: center; animation: pop .6s cubic-bezier(.3,1.5,.5,1) both; }
+.qr-code { background: #fff; border-radius: 20px; padding: 12px; aspect-ratio: 1; }
+.qr-code svg { width: 100%; height: 100%; display: block; }
+.qr-txt { display: grid; gap: 16px; justify-items: start; }
+@media (max-width: 700px) { .qr-card { grid-template-columns: minmax(0, 1fr); } }
+@keyframes fadeIn { from { opacity: 0; } }
+.fs2 { margin-left: 0; }
+.rt-list.nofx li { animation: none; }
+.bar .col { max-width: 1240px; }
+.card[hidden], form[hidden] { display: none !important; }
 </style>
 </head>
 <body>
-<div id="bar"></div>
-<header id="hd">
-  <a class="logo" href="#top"><i></i>Химия</a>
-  <nav aria-label="Разделы">
-    <a href="#atom-s">Атом</a><a href="#table">Таблица</a><a href="#reaction">Реакции</a><a href="#branches">Разделы</a><a href="#lab">Опыты</a>
-  </nav>
+
+<header class="bar gut">
+  <div class="col">
+    <div class="brand"><svg viewBox="0 0 26 24" aria-hidden="true"><polygon points="13,3 3,20 23,20" fill="var(--gold-soft)" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/><circle cx="13" cy="4" r="3.4" fill="var(--accent)"/><circle cx="3.5" cy="20" r="3.4" fill="var(--ink)"/><circle cx="22.5" cy="20" r="3.4" fill="var(--gold)"/></svg>Үш тірек</div>
+    <nav class="tabs" aria-label="Бөлімдер">
+      <a href="#home" data-go="home">Басты</a>
+      <a href="#primary" data-go="primary">Бастауыш</a>
+      <a href="#test" data-go="test">Тест</a>
+      <a href="#games" data-go="games">Ойындар</a>
+      <a href="#challenge" data-go="challenge">Челлендж</a>
+      <a href="#letter" data-go="letter">Хат</a>
+      <a href="#routine" data-go="routine">Күн тәртібі</a>
+      <a href="#memo" data-go="memo">Жадынама</a>
+      <a href="#feedback" data-go="feedback">Пікір</a>
+    </nav>
+    <button class="fs" id="qrBtn" type="button">QR-код</button>
+    <button class="fs fs2" id="fs" type="button">Толық экран</button>
+  </div>
 </header>
 
-<section class="hero" id="top">
-  <div>
-    <h1><span class="w"><span>Химия</span></span><br><span class="w"><span>наука</span></span> <span class="w"><span>о</span></span><br><span class="w"><span>превращениях</span></span></h1>
-    <p>Всё вокруг состоит из 118 элементов. Здесь видно, как из них складываются атомы, молекулы и целые миры. Прокручивайте, и вещества начнут меняться прямо на экране.</p>
-    <div class="cta"><a class="btn" href="#atom-s">Начать опыт</a><a class="btn ghost" href="#table">Таблица Менделеева</a></div>
+<main class="gut">
+<div class="col">
+
+<!-- HOME -->
+<section id="home" class="view">
+  <div class="intro">
+    <p class="kicker">Ата-аналар жиналысына арналған интерактивті сайт</p>
+    <h1>Үш тірек</h1>
+    <p class="lead">Бала, ата-ана және мұғалім үйдің үш тірегі сияқты. Біреуі әлсіресе, бүкіл құрылым қисаяды. Төмендегі 3D баламен танысыңыз: біз айтқан әр сөз оның көңіл-күйі мен сеніміне әсер етеді.</p>
   </div>
-  <div class="fig" aria-label="Вращающаяся молекула бензола C6H6"><canvas id="mol"></canvas></div>
-  <div class="hint"><span>Листайте вниз</span><i></i></div>
-</section>
 
-<div class="marq" aria-hidden="true"><div>H₂O · NaCl · C₆H₁₂O₆ · CO₂ · NH₃ · H₂SO₄ · CH₄ · Fe₂O₃ · CaCO₃ · O₃ · C₂H₅OH ·</div><div>H₂O · NaCl · C₆H₁₂O₆ · CO₂ · NH₃ · H₂SO₄ · CH₄ · Fe₂O₃ · CaCO₃ · O₃ · C₂H₅OH ·</div></div>
+  <figure class="stage" id="stage" aria-label="Баланың интерактивті 3D моделі">
+    <canvas id="kid3d"></canvas>
+    <div class="load" id="load">3D модель жүктелуде…</div>
+    <div class="feel up" id="feel">Сабырлы</div>
+    <div class="bubble" id="bubble" hidden><small>Бала естиді</small><span id="bubbleT"></span></div>
+    <figcaption class="hint">Тартып айналдырыңыз · баланы басыңыз</figcaption>
+  </figure>
 
-<section class="band">
-  <div class="wrap">
-    <h2 class="rv">Химия отвечает на вопрос, из чего всё сделано и как одно становится другим</h2>
-    <p class="lead rv" style="margin-top:24px">Почему железо ржавеет, а хлеб подрумянивается? Откуда в листе берётся сахар? Каждый такой вопрос сводится к перестройке атомов. Химия изучает вещества, их строение, свойства и превращения.</p>
-    <div class="stats rv">
-      <div><b data-n="118">0</b>элементов в таблице</div>
-      <div><b data-n="7">0</b>периодов</div>
-      <div><b data-n="18">0</b>групп</div>
-      <div><b data-n="1869">0</b>год первой таблицы Менделеева</div>
+  <div class="card words">
+    <div style="display:grid;gap:6px">
+      <h2>Сөздің күші</h2>
+      <p class="lead">Сөйлемді таңдаңыз да, баланың реакциясын бақылаңыз. Қолдаушы сөз оны көтереді, қатаң сөз иығын түсіреді.</p>
+    </div>
+    <div class="mood">
+      <div class="mood-top"><span>Баланың сенімі</span><b id="moodPc">60%</b></div>
+      <div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" id="moodBar"><i id="moodI" style="width:60%"></i></div>
+    </div>
+    <div class="say">
+      <div><span class="tag good">Қолдаушы сөз</span><div class="chips" id="sayGood"></div></div>
+      <div><span class="tag bad">Қатаң сөз</span><div class="chips" id="sayBad"></div></div>
+    </div>
+    <p class="heardbox" id="heard" aria-live="polite">Бала әзірге тыныш. Бір сөйлемді таңдаңыз.</p>
+    <button class="btn alt" id="moodReset" type="button" style="justify-self:start">Қайта бастау</button>
+  </div>
+
+  <div class="card pillars">
+    <svg class="tri" viewBox="0 0 340 290" role="img" aria-label="Бала, ата-ана және мұғалім үшбұрыштың үш төбесі, ортасында сенім">
+      <polygon points="170,40 50,235 290,235" fill="var(--gold-soft)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+      <text x="170" y="185" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="900" font-size="22" fill="var(--ink)">СЕНІМ</text>
+      <circle cx="170" cy="40" r="30" fill="var(--accent)"/>
+      <circle cx="50" cy="235" r="30" fill="var(--ink)"/>
+      <circle cx="290" cy="235" r="30" fill="var(--gold)"/>
+      <text x="170" y="46" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="900" font-size="16" fill="var(--accent-ink)">Бала</text>
+      <text x="50" y="241" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="900" font-size="13" fill="var(--bg)">Ата-ана</text>
+      <text x="290" y="241" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="900" font-size="13" fill="#1B1405">Мұғалім</text>
+    </svg>
+    <div style="display:grid;gap:12px">
+      <h2>Үш тірек, бір орталық</h2>
+      <ul class="pl">
+        <li><i style="background:var(--accent)"></i><div><b>Бала</b> оқу процесінің белсенді қатысушысы, өз ойы мен сезімі бар тұлға.</div></li>
+        <li><i style="background:var(--ink)"></i><div><b>Ата-ана</b> үлгі, эмоциялық тірек және күн тәртібін ұстаушы.</div></li>
+        <li><i style="background:var(--gold)"></i><div><b>Мұғалім</b> білім береді және отбасымен серіктес болады.</div></li>
+      </ul>
+      <p class="note">Ортада сенім тұр: үшеуі бір бағытта жүрсе, бала өзін қауіпсіз сезінеді.</p>
     </div>
   </div>
+
+  <div class="rules">
+    <h2>Бес негізгі ереже</h2>
+    <ol>
+      <li>Баланы басқамен емес, өзінің кешегі нәтижесімен салыстырыңыз.</li>
+      <li>Бағаны емес, еңбекті мақтаңыз: «Көп ойландың».</li>
+      <li>Күніне 10 минут телефонсыз тыңдаңыз.</li>
+      <li>Қиындықты ерте байқап, мұғалімге бірден хабарласыңыз.</li>
+      <li>Үй мен мектептің ережелері бір бағытта болсын.</li>
+    </ol>
+    <div class="btns">
+      <a class="btn gold" href="#test">Тестті бастау</a>
+      <a class="btn alt" href="#challenge">7 күндік челлендж</a>
+    </div>
+  </div>
+
+  <div class="three">
+    <a class="pick" href="#test"><strong>Мен қандай ата-анамын?</strong><span>6 сұрақ, 2 минут. Тәрбие стилін анықтаңыз.</span></a>
+    <a class="pick" href="#games"><strong>Ойындар</strong><span>Бір сөйлемнің екі нұсқасы және мақтау жасаушы.</span></a>
+    <a class="pick" href="#letter"><strong>Баламен сиқырлы хат</strong><span>Балаңызға жылы жауап жазыңыз.</span></a>
+  </div>
 </section>
 
-<section class="pin" id="atom-s">
-  <div class="stage">
+<!-- PRIMARY -->
+<section id="primary" class="view" hidden>
+  <div style="display:grid;gap:10px">
+    <h2>Бастауыш сынып: ата-ананың рөлі</h2>
+    <p class="lead">1–4 сынып, шамамен 6–7-ден 10–11 жасқа дейін. Бала үшін ойыннан оқуға көшетін, өмірінің ең маңызды кезеңі. Осы жылдары қалыптасқан әдеттер мен оқуға көзқарас кейін де сақталады.</p>
+  </div>
+
+  <div class="card">
+    <h3>Бастауыш жастағы баланың ерекшеліктері</h3>
+    <ul class="tips">
+      <li><b>Жаңа рөл.</b> Бала «оқушы» болады, бұл оған үлкен жауапкершілік және күйзеліс те әкеледі.</li>
+      <li><b>Бағаны үлкендер арқылы алады.</b> Өзін қалай бағалауы көбіне ата-анасы мен мұғалімнің сөзіне байланысты.</li>
+      <li><b>Көрнекі және іс жүзіндегі ойлау.</b> Ол көріп, ұстап, істеп үйренеді, ұзақ түсіндіруді тез жалықтырады.</li>
+      <li><b>Назар тез шашырайды.</b> Сабақ пен үй тапсырмасы қысқа бөліктермен, үзіліспен жақсы жүреді.</li>
+      <li><b>Тәртіп пен тұрақтылыққа мұқтаж.</b> Күн тәртібі баланы тыныштандырады.</li>
+    </ul>
+  </div>
+
+  <div style="display:grid;gap:10px">
+    <h3>Ата-ананың бес рөлі</h3>
+    <details>
+      <summary>1. Үлгі: бала көргенін қайталайды</summary>
+      <div class="vs">
+        <div><div class="tag good">Не істеу</div><div class="heard">Бала көз алдында кітап оқыңыз, қатесін мойындаңыз, «рақмет», «кешір» дейтін болыңыз. Ұялы телефонды бірге ойнауға қойып қойыңыз.</div></div>
+        <div><div class="tag bad">Нені болдырмау</div><div class="heard">«Істе» деп талап етіп, өзіңіз керісінше істеу. Бала сөзді емес, әрекетті көшіреді.</div></div>
+      </div>
+    </details>
+    <details>
+      <summary>2. Эмоциялық тірек: «Мен сенің жаныңдамын»</summary>
+      <div class="vs">
+        <div><div class="tag good">Не істеу</div><div class="heard">Күн сайын 10 минут тыңдаңыз. Сезімін атап беріңіз: «Ренжідің бе?» Жетістігін де, сәтсіздігін де бірге бөлісіңіз.</div></div>
+        <div><div class="tag bad">Нені болдырмау</div><div class="heard">«Жылама!», «Бұл түкке тұрмайды». Сезімін жоққа шығару бала сенімін азайтады.</div></div>
+      </div>
+    </details>
+    <details>
+      <summary>3. Оқудағы серік, бірақ орындаушы емес</summary>
+      <div class="vs">
+        <div><div class="tag good">Не істеу</div><div class="heard">Жұмыс орнын, уақытын бірге белгілеңіз. Сұрақ қойып бағыттаңыз: «Қалай ойлайсың?» Күн сайын 10–15 минут дауыстап бірге оқыңыз.</div></div>
+        <div><div class="tag bad">Нені болдырмау</div><div class="heard">Тапсырманы баланың орнына істеу не қатесін үнемі түзету. Бала өз бетімен істеуді үйренбей қалады.</div></div>
+      </div>
+    </details>
+    <details>
+      <summary>4. Күн тәртібі мен шекараны орнатушы</summary>
+      <div class="vs">
+        <div><div class="tag good">Не істеу</div><div class="heard">Ұйқы, тамақ, ойын, гаджет уақытын тұрақты ұстаңыз. Ережелер аз, нақты және бәріне түсінікті болсын.</div></div>
+        <div><div class="tag bad">Нені болдырмау</div><div class="heard">Бүгін рұқсат, ертең тыйым. Ережесі үнемі өзгерсе, бала оған сенбейді.</div></div>
+      </div>
+    </details>
+    <details>
+      <summary>5. Мектеппен серіктес</summary>
+      <div class="vs">
+        <div><div class="tag good">Не істеу</div><div class="heard">Мұғалімге алдымен жақсы хабармен жазыңыз. Қиындықты ерте айтыңыз. Мектеп туралы баланың алдында құрметпен сөйлеңіз.</div></div>
+        <div><div class="tag bad">Нені болдырмау</div><div class="heard">Мұғалімді баланың көзінше сынау, екі арасындағы дауды бала арқылы шешу.</div></div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card">
+    <h3>Мақтау туралы бір ереже</h3>
+    <p>Баланың тума қабілетін емес, күш-жігерін мақтаңыз: «Көп ойландың», «Қиын болса да тоқтамадың». Мұндай мақтау оқуға деген сенімді арттырады.</p>
+    <div class="btns"><a class="btn gold" href="#games">Мақтау ойынын көру</a><a class="btn alt" href="#challenge">7 күндік челлендж</a></div>
+  </div>
+</section>
+
+<!-- TEST -->
+<section id="test" class="view" hidden>
+  <div style="display:grid;gap:10px">
+    <h2>Мен қандай ата-анамын?</h2>
+    <p class="lead">Күнделікті 6 жағдай. Өзіңіз шынымен істейтін жауапты таңдаңыз, «дұрысын» емес.</p>
+  </div>
+  <div id="quiz" class="card" aria-live="polite"></div>
+  <p class="note">Бұл оқу мақсатындағы шағын тест. Диагноз емес, ойлану үшін ғана.</p>
+</section>
+
+<!-- GAMES -->
+<section id="games" class="view" hidden>
+  <div style="display:grid;gap:10px">
+    <h2>Бір сөйлемді екі түрлі айт</h2>
+    <p class="lead">Жағдайды ашыңыз, екі нұсқаны дауыстап оқыңыз да, бала не еститінін талқылаңыз.</p>
+  </div>
+  <div id="vs" style="display:grid;gap:10px"></div>
+
+  <div class="card">
+    <h2>Мақтаудың 3 сатысы</h2>
     <div>
-      <div class="steps">
-        <div class="step on"><small>Шаг 1. Ядро</small><h2>В центре атома ядро</h2><p class="lead">Ядро состоит из протонов и нейтронов. Число протонов задаёт элемент: у углерода их ровно 6, и это его номер в таблице.</p></div>
-        <div class="step"><small>Шаг 2. Электроны</small><h2>Вокруг движутся электроны</h2><p class="lead">Электроны заряжены отрицательно и удерживаются ядром. В нейтральном атоме их столько же, сколько протонов.</p></div>
-        <div class="step"><small>Шаг 3. Оболочки</small><h2>Электроны живут на уровнях</h2><p class="lead">У углерода два электрона на первом уровне и четыре на внешнем. Именно внешние электроны решают, с кем атом будет дружить.</p></div>
-        <div class="step"><small>Шаг 4. Связи</small><h2>Атомы делятся электронами</h2><p class="lead">Четыре внешних электрона позволяют углероду образовать четыре связи. Поэтому из него строятся миллионы органических веществ, от сахара до ДНК.</p></div>
-      </div>
-      <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
+      <label for="deed">Бала бүгін не істеді?</label>
+      <input type="text" id="deed" placeholder="мысалы: қиын есепті өзі шығарды" autocomplete="off">
     </div>
-    <svg id="atom" viewBox="-260 -260 520 520" role="img" aria-label="Модель атома углерода"></svg>
+    <div class="steps" id="praise" aria-live="polite"></div>
   </div>
 </section>
 
-<section class="band ptab" id="table">
-  <div class="wrap">
-    <h2 class="rv">Периодическая таблица: нажмите на любой элемент</h2>
-    <p class="lead rv" style="margin-top:20px">Элементы стоят по возрастанию заряда ядра. В одной группе похожие свойства, потому что одинаково устроен внешний уровень.</p>
-    <div class="legend" id="lg"></div>
-    <div class="tbl-wrap"><div class="tbl" id="tbl"></div></div>
-    <div class="info" id="info" aria-live="polite"></div>
+<!-- CHALLENGE -->
+<section id="challenge" class="view" hidden>
+  <div style="display:grid;gap:10px">
+    <h2>«Жақын болайық»: 7 күн</h2>
+    <p class="lead">Күніне бір шағын тапсырма, 10–15 минут. Орындағанын белгілеңіз.</p>
+  </div>
+  <div class="card" style="gap:10px">
+    <div style="display:flex;justify-content:space-between;font-weight:700"><span>Орындалды</span><span id="cnt">0 / 7</span></div>
+    <div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="pg"><i id="pgi"></i></div>
+  </div>
+  <ul class="days" id="days"></ul>
+  <div class="done" id="fin" hidden>
+    <h3>Жарайсыздар!</h3>
+    <p>Жеті күн бірге болдыңыздар. Мұғалімге бір сөйлем жазыңыз: қай тапсырма ең ұнады?</p>
+  </div>
+  <button class="btn alt" id="reset" type="button" style="justify-self:start">Қайта бастау</button>
+</section>
+
+<!-- LETTER -->
+<section id="letter" class="view" hidden>
+  <div style="display:grid;gap:10px">
+    <h2>Сиқырлы хат</h2>
+    <p class="lead">Бала сізге хат жазды. Енді сіздің кезегіңіз. Хатты көшіріп алыңыз немесе экранын түсіріп, балаға көрсетіңіз.</p>
+  </div>
+  <div class="card">
+    <div>
+      <label for="kid">Баланың аты</label>
+      <input type="text" id="kid" placeholder="Аты" autocomplete="off">
+    </div>
+    <div>
+      <label for="me">Сіздің атыңыз (не «Анаң», «Әкең»)</label>
+      <input type="text" id="me" placeholder="Анаң" autocomplete="off">
+    </div>
+    <div>
+      <span class="qno">Бастау үшін таңдаңыз</span>
+      <div class="chips" id="chips" style="margin-top:8px"></div>
+    </div>
+    <div>
+      <label for="txt">Хат мәтіні</label>
+      <textarea id="txt" placeholder="Жүрегіңізден шыққан сөзді жазыңыз..."></textarea>
+    </div>
+  </div>
+  <article class="letter" id="paper" aria-live="polite">
+    <div class="to" id="pTo"></div>
+    <div class="body" id="pBody"></div>
+    <div class="from" id="pFrom"></div>
+    <div class="dt" id="pDt"></div>
+  </article>
+  <div class="btns">
+    <button class="btn" id="copy" type="button">Хатты көшіру</button>
+    <span class="note" id="copied" role="status" style="align-self:center"></span>
   </div>
 </section>
 
-<section class="react" id="reaction">
-  <div class="pin">
-    <div class="stage">
+<!-- ROUTINE -->
+<section id="routine" class="view" hidden>
+  <div style="display:grid;gap:10px">
+    <h2>Күн тәртібі құрастырғышы</h2>
+    <p class="lead">Балаңыздың бір күнін жинап көріңіз. Уақытты өзгертіңіз, блок қосыңыз не алып тастаңыз. Шкала мен кеңестер бірден жаңарады.</p>
+  </div>
+  <div class="card">
+    <div class="clock" id="rtBar" aria-hidden="true"></div>
+    <div class="rt-legend" id="rtLegend"></div>
+    <div class="rt-checks" id="rtChecks" aria-live="polite"></div>
+  </div>
+  <div class="card">
+    <h3>Күннің блоктары</h3>
+    <ul class="rt-list" id="rtList"></ul>
+    <div>
+      <span class="qno">Блок қосу</span>
+      <div class="chips" id="rtAdd" style="margin-top:8px"></div>
+    </div>
+    <div class="btns">
+      <button class="btn" id="rtCopy" type="button">Кестені көшіру</button>
+      <button class="btn alt" id="rtReset" type="button">Үлгіге қайтару</button>
+      <span class="note" id="rtMsg" role="status" style="align-self:center"></span>
+    </div>
+  </div>
+  <p class="note">Ұсыныстар жалпы бағдар ретінде берілген: 6–12 жастағы балаға тәулігіне 9–12 сағат ұйқы ұсынылады.</p>
+</section>
+
+<!-- MEMO -->
+<section id="memo" class="view" hidden>
+  <div style="display:grid;gap:10px">
+    <h2>Ата-анаға жадынама</h2>
+    <p class="lead">Жиналыстың негізгі ойлары бір парақта. Көшіріп, ата-аналар чатына жіберуге болады.</p>
+  </div>
+  <article class="sheet" id="sheet">
+    <header class="sheet-h">
+      <svg viewBox="0 0 26 24" aria-hidden="true"><polygon points="13,3 3,20 23,20" fill="var(--gold-soft)" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/><circle cx="13" cy="4" r="3.4" fill="var(--accent)"/><circle cx="3.5" cy="20" r="3.4" fill="var(--ink)"/><circle cx="22.5" cy="20" r="3.4" fill="var(--gold)"/></svg>
+      <div><b>Үш тірек</b><span>Бала · Ата-ана · Мұғалім</span></div>
+    </header>
+    <div class="sheet-g">
       <div>
-        <h2>Реакция: водород горит и становится водой</h2>
-        <p class="lead" style="margin-top:18px">Прокрутите, чтобы провести реакцию. Связи в молекулах рвутся, атомы перестраиваются, и выделяется много энергии.</p>
-        <div class="eq"><span id="e1">2H₂ + O₂</span><span id="e2">→</span><span id="e3">2H₂O</span></div>
-        <div class="meter"><i id="mt"></i></div>
-        <p style="font-size:14px;color:#aab4e8;margin-top:10px" id="ms">Исходные вещества</p>
+        <h3>Бес негізгі ереже</h3>
+        <ol>
+          <li>Баланы басқамен емес, өзінің кешегі нәтижесімен салыстырыңыз.</li>
+          <li>Бағаны емес, еңбекті мақтаңыз.</li>
+          <li>Күніне 10 минут телефонсыз тыңдаңыз.</li>
+          <li>Қиындықты ерте байқап, мұғалімге хабарласыңыз.</li>
+          <li>Үй мен мектептің ережелері бір бағытта болсын.</li>
+        </ol>
       </div>
-      <svg id="rx" viewBox="0 0 760 420" role="img" aria-label="Схема реакции водорода с кислородом"></svg>
+      <div>
+        <h3>Ата-ананың бес рөлі</h3>
+        <ul>
+          <li><b>Үлгі:</b> бала сөзді емес, әрекетті көшіреді.</li>
+          <li><b>Эмоциялық тірек:</b> сезімін атап, тыңдаңыз.</li>
+          <li><b>Оқудағы серік:</b> бағыттаңыз, орнына істемеңіз.</li>
+          <li><b>Тәртіп орнатушы:</b> ереже аз, нақты, тұрақты.</li>
+          <li><b>Мектеппен серіктес:</b> мұғалімді құрметпен атаңыз.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Мақтаудың 3 сатысы</h3>
+        <ol>
+          <li>Нақты әрекетті атаңыз: «Мен байқадым: …»</li>
+          <li>Күш-жігерді атаңыз: «Көп ойландың».</li>
+          <li>Сезімін сұраңыз: «Өзің қалай ойлайсың?»</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Айтпаңыз → Айтыңыз</h3>
+        <ul class="swap">
+          <li><s>«Тағы да қателестің!»</s> «Қате — үйрену сәті.»</li>
+          <li><s>«Қазір отыр да істе!»</s> «Не қиын болды? Бірге қарайық.»</li>
+          <li><s>«Бұл жеткіліксіз.»</s> «Көп еңбектендің! Не көмектесті?»</li>
+        </ul>
+      </div>
+    </div>
+    <footer class="sheet-f">
+      <div>Сынып жетекшісі: <span class="blank"></span></div>
+      <div>Байланыс: <span class="blank"></span></div>
+    </footer>
+  </article>
+  <div class="btns">
+    <button class="btn" id="memoCopy" type="button">Жадынаманы көшіру</button>
+    <span class="note" id="memoMsg" role="status" style="align-self:center"></span>
+  </div>
+</section>
+
+<!-- FEEDBACK -->
+<section id="feedback" class="view" hidden>
+  <div style="display:grid;gap:10px">
+    <h2>Жиналыс туралы пікіріңіз</h2>
+    <p class="lead">Төрт қысқа сұрақ, бір минут. Пікіріңіз келесі кездесуді жақсартуға көмектеседі.</p>
+  </div>
+  <form class="card" id="fbForm" novalidate>
+    <div>
+      <span class="qno">1. Кездесу қаншалықты пайдалы болды?</span>
+      <div class="stars" id="fbStars" role="radiogroup" aria-label="Баға 1-ден 5-ке дейін"></div>
+    </div>
+    <div>
+      <span class="qno">2. Қай бөлім ең көп ұнады?</span>
+      <div class="chips" id="fbParts" style="margin-top:8px"></div>
+    </div>
+    <div>
+      <label for="fbNext">3. Келесі жиналыста не талқылайық?</label>
+      <textarea id="fbNext" placeholder="Мысалы: гаджет пен ұйқы, оқуға қызығушылық…" style="min-height:96px"></textarea>
+    </div>
+    <div>
+      <label for="fbQ">4. Мұғалімге сұрағыңыз (міндетті емес)</label>
+      <input type="text" id="fbQ" autocomplete="off" placeholder="Сұрағыңызды жазыңыз">
+    </div>
+    <div class="btns">
+      <button class="btn gold" type="submit">Пікірді жіберу</button>
+      <span class="note" id="fbMsg" role="status" style="align-self:center"></span>
+    </div>
+  </form>
+  <div class="done" id="fbDone" hidden>
+    <h3>Рақмет!</h3>
+    <p id="fbDoneT">Пікіріңіз қабылданды.</p>
+    <div class="btns" style="margin-top:12px"><button class="btn alt" id="fbCopy" type="button">Жауабымды көшіру</button><button class="btn alt" id="fbAgain" type="button">Тағы жазу</button></div>
+  </div>
+  <div class="card" id="fbSum" hidden>
+    <h3>Жауаптар қорытындысы</h3>
+    <p class="note" id="fbSumN"></p>
+    <div class="bars" id="fbSumBars"></div>
+    <ul class="tips" id="fbSumNext"></ul>
+  </div>
+</section>
+
+<div class="qr-ov" id="qrOv" hidden role="dialog" aria-modal="true" aria-labelledby="qrT">
+  <div class="qr-card">
+    <div class="qr-code"><svg viewBox="0 0 37 37" class="segno"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#0e2530" d="M2 2.5h7m1 0h14m1 0h1m2 0h7m-33 1h1m5 0h1m1 0h1m3 0h2m4 0h1m1 0h4m2 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m1 0h2m3 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h3m3 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m7 0h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h1m1 0h1m1 0h1m5 0h2m3 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h4m5 0h2m1 0h1m1 0h1m-23 1h1m1 0h2m1 0h3m3 0h2m1 0h1m1 0h7m3 0h1m2 0h1m1 0h2m-33 1h1m3 0h1m3 0h2m1 0h2m2 0h2m1 0h4m1 0h1m2 0h2m1 0h2m1 0h1m-33 1h5m1 0h1m1 0h1m1 0h1m3 0h1m2 0h1m2 0h1m2 0h7m1 0h2m-33 1h3m2 0h1m1 0h1m1 0h3m1 0h2m3 0h1m3 0h1m1 0h1m1 0h2m1 0h1m1 0h2m-32 1h3m2 0h3m1 0h1m1 0h1m2 0h1m2 0h1m3 0h1m2 0h1m2 0h2m-30 1h1m3 0h1m2 0h1m4 0h1m3 0h3m2 0h2m6 0h3m-31 1h1m1 0h2m1 0h2m1 0h2m2 0h6m2 0h1m4 0h3m-26 1h2m5 0h1m2 0h1m2 0h1m1 0h4m1 0h1m1 0h3m1 0h2m-31 1h4m1 0h3m2 0h2m1 0h1m1 0h1m2 0h2m1 0h6m1 0h3m-27 1h2m2 0h2m4 0h1m2 0h1m2 0h7m1 0h2m1 0h2m-32 1h2m1 0h1m1 0h1m4 0h3m1 0h3m2 0h1m5 0h3m1 0h2m-32 1h1m1 0h1m1 0h2m1 0h2m4 0h1m1 0h2m3 0h1m2 0h1m2 0h1m1 0h1m2 0h1m-30 1h2m2 0h1m2 0h1m4 0h2m2 0h2m4 0h1m2 0h1m1 0h3m-32 1h2m1 0h1m1 0h1m3 0h2m1 0h4m2 0h1m2 0h3m5 0h2m1 0h1m-30 1h2m1 0h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m2 0h2m1 0h4m1 0h2m-32 1h1m2 0h2m3 0h1m2 0h3m1 0h1m1 0h2m3 0h1m2 0h1m1 0h2m-30 1h1m2 0h2m1 0h2m1 0h2m2 0h1m1 0h1m1 0h1m4 0h1m1 0h5m-21 1h2m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m1 0h2m3 0h2m1 0h1m-32 1h7m1 0h7m1 0h1m2 0h2m1 0h3m1 0h1m1 0h1m2 0h1m-32 1h1m5 0h1m1 0h1m3 0h1m1 0h3m2 0h3m1 0h2m3 0h3m-31 1h1m1 0h3m1 0h1m2 0h2m3 0h1m2 0h1m1 0h2m1 0h7m1 0h1m-31 1h1m1 0h3m1 0h1m1 0h1m3 0h2m4 0h2m1 0h1m5 0h1m1 0h2m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h5m2 0h2m2 0h1m1 0h1m2 0h2m1 0h1m-30 1h1m5 0h1m4 0h8m3 0h1m1 0h1m1 0h3m3 0h1m-33 1h7m1 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h3m4 0h1m1 0h1"/></svg></div>
+    <div class="qr-txt">
+      <h2 id="qrT">Сайтты телефоныңызбен ашыңыз</h2>
+      <p class="lead">Камераны QR-кодқа бағыттаңыз. Тест, челлендж және күн тәртібі құрастырғышы телефонда да жұмыс істейді.</p>
+      <button class="btn" id="qrClose" type="button">Жабу</button>
     </div>
   </div>
-</section>
+</div>
 
-<section class="band" id="branches">
-  <div class="wrap">
-    <h2 class="rv">Пять больших разделов химии</h2>
-    <div class="grid" id="br"></div>
-  </div>
-</section>
-
-<section class="band" id="lab" style="padding-top:0">
-  <div class="wrap">
-    <h2 class="rv">Три безопасных опыта на кухне</h2>
-    <p class="lead rv" style="margin-top:20px">Нужны только продукты из магазина. Делайте вместе со взрослыми и не пробуйте смеси на вкус.</p>
-    <div class="exp" id="ex"></div>
-  </div>
-</section>
-
-<footer class="band">
-  <div class="wrap">
-    <h2 class="rv">Всё вокруг это химия</h2>
-    <p class="rv">Вода, воздух, еда и даже вы сами. Понять химию значит понять, как устроен мир.</p>
-    <a class="btn rv" href="#top">Наверх</a>
-    <div class="foot"><span>Химия, учебный сайт</span><span>Данные таблицы: IUPAC, 118 элементов</span></div>
-  </div>
-</footer>
+<footer class="foot"><span>Ата-аналар кездесуі үшін «Отбасын педагогикалық сүйемелдеу» пәні материалдары негізінде дайындалды.</span><span>Бала · Ата-ана · Мұғалім</span></footer>
+</div>
+</main>
 
 <script>
+(function () {
+  var VIEWS = ['home', 'primary', 'test', 'games', 'challenge', 'letter', 'routine', 'memo', 'feedback'];
+  function $(id) { return document.getElementById(id); }
+  function route() {
+    var h = location.hash.replace('#', '');
+    if (VIEWS.indexOf(h) < 0) h = 'home';
+    VIEWS.forEach(function (v) {
+      $(v).hidden = v !== h;
+      var a = document.querySelector('[data-go="' + v + '"]');
+      if (v === h) { a.setAttribute('aria-current', 'page'); a.scrollIntoView({ inline: 'center', block: 'nearest' }); }
+      else a.removeAttribute('aria-current');
+    });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+
+  /* ---------- QUIZ ---------- */
+  var Q = [
+    { q: 'Бала үй тапсырмасын істегісі келмейді. Сіз не істейсіз?', o: [
+      ['a', 'Қазір отырып істе, әйтпесе ойынға тыйым салам!'],
+      ['d', 'Не қиын болды? Бірге бастайық, 15 минуттан кейін үзіліс жасаймыз.'],
+      ['l', 'Қалауың білсін, кейін істерсің.'] ] },
+    { q: 'Бала сабақтан төмен баға алды.', o: [
+      ['l', 'Баға маңызды емес, ренжіме.'],
+      ['a', 'Неге оқымайсың? Сабаққа көңіл бөлмейсің!'],
+      ['d', 'Қай тақырып түсініксіз болды? Мұғаліммен бірге жоспар құрайық.'] ] },
+    { q: 'Бала ашуланып, затты лақтырды.', o: [
+      ['d', 'Ашуланғаныңды түсінемін. Тыныштанған соң не болғанын айтып бер.'],
+      ['l', 'Байқамаған болып өтіп кетем, өзі басылады.'],
+      ['a', 'Дереу тоқта! Жазаланасың!'] ] },
+    { q: 'Планшет пен телефон туралы ереже.', o: [
+      ['a', 'Күні бойы тыйым, телефонды жасырып қоямын.'],
+      ['l', 'Қанша қаласа, сонша ойнасын, тек тыныш болсын.'],
+      ['d', 'Бірге келісеміз: күніне шамамен 1 сағат, тапсырмадан кейін.'] ] },
+    { q: 'Мұғалім баланың мінезі туралы хабарласты.', o: [
+      ['l', 'Мұғалім өзі шешсін, менің ісім емес.'],
+      ['d', 'Мұғалімді тыңдаймын, содан кейін баламен бірге талқылаймын.'],
+      ['a', 'Үйге келгенде дауыстап ұрсамын.'] ] },
+    { q: 'Бала жақсы жетістікке жетті.', o: [
+      ['a', 'Жақсы, бірақ келесіде одан да жақсы болу керек.'],
+      ['l', 'Жарайсың! Не қаласаң, сатып аламын.'],
+      ['d', 'Көп еңбектенгенің көрініп тұр! Өзің қалай сезінесің?'] ] }
+  ];
+  var R = {
+    d: { name: 'Демократиялық', t: 'Сіз талап қоясыз, бірақ баланың пікірін тыңдайсыз.',
+      eff: 'Мұндай отбасындағы бала өзіне сенімді, жауапты, оқу мотивациясы тұрақты болады.',
+      tips: ['Мақтауда еңбекті атауды жалғастырыңыз.', 'Ережелерді баламен бірге жазып, көрінетін жерге іліңіз.', 'Мұғаліммен айына бір рет қысқа байланыс орнатыңыз.'] },
+    a: { name: 'Авторитарлық', t: 'Сіз қатаң бақылап, көбіне жазаға сүйенесіз.',
+      eff: 'Бала қорқып бағынуы, бастамашылығы төмендеуі, өзін-өзі бағалауы түсуі мүмкін.',
+      tips: ['Бұйрықтың орнына себебін түсіндіріңіз: «Неге керек?»', 'Күніне бір рет баланың пікірін сұраңыз.', 'Жазаның орнына нақты салдарды алдын ала келісіңіз.'] },
+    l: { name: 'Либералды', t: 'Сіз еркіндік бересіз, бірақ шекара әлсіз.',
+      eff: 'Баланың өзін-өзі бақылауы мен жауапкершілігі баяу дамуы мүмкін.',
+      tips: ['2–3 нақты ереже таңдаңыз (ұйқы, тапсырма, гаджет).', 'Ережені сақтағанға мадақ, бұзғанға сабырлы салдар.', 'Кері байланысты үнемі беріңіз, тек «жарайсыңмен» шектелмеңіз.'] }
+  };
+  var qi = 0, sc = { a: 0, d: 0, l: 0 };
+  function renderQuiz() {
+    var box = $('quiz'); box.textContent = '';
+    if (qi >= Q.length) return renderResult(box);
+    var q = Q[qi];
+    var no = document.createElement('div'); no.className = 'qno'; no.textContent = 'Сұрақ ' + (qi + 1) + ' / ' + Q.length;
+    var m = document.createElement('div'); m.className = 'meter';
+    var mi = document.createElement('i'); mi.style.width = (qi / Q.length * 100) + '%'; m.appendChild(mi);
+    var h = document.createElement('h3'); h.textContent = q.q;
+    var os = document.createElement('div'); os.className = 'opts';
+    q.o.forEach(function (o) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = o[1];
+      b.addEventListener('click', function () { sc[o[0]]++; qi++; renderQuiz(); });
+      os.appendChild(b);
+    });
+    [no, m, h, os].forEach(function (n) { box.appendChild(n); });
+  }
+  function renderResult(box) {
+    var order = ['d', 'a', 'l'], top = 'd';
+    order.forEach(function (k) { if (sc[k] > sc[top]) top = k; });
+    var r = R[top];
+    var wrap = document.createElement('div'); wrap.className = 'res'; wrap.style.display = 'grid'; wrap.style.gap = '16px';
+    var cap = document.createElement('div'); cap.className = 'qno'; cap.textContent = 'Сіздің басым стиліңіз';
+    var h = document.createElement('h3'); h.textContent = r.name;
+    var p1 = document.createElement('p'); p1.textContent = r.t;
+    var p2 = document.createElement('p'); p2.textContent = r.eff;
+    var bars = document.createElement('div'); bars.className = 'bars';
+    order.forEach(function (k) {
+      var pc = Math.round(sc[k] / Q.length * 100);
+      var row = document.createElement('div'); row.className = 'bar-row';
+      var n = document.createElement('span'); n.textContent = R[k].name;
+      var tr = document.createElement('div'); tr.className = 'track';
+      var i = document.createElement('i'); i.style.width = pc + '%'; if (k === top) i.className = 'top'; tr.appendChild(i);
+      var b = document.createElement('b'); b.textContent = pc + '%';
+      row.appendChild(n); row.appendChild(tr); row.appendChild(b); bars.appendChild(row);
+    });
+    var th = document.createElement('h3'); th.textContent = 'Келесі қадамдар'; th.style.fontSize = '1.05rem';
+    var ul = document.createElement('ul'); ul.className = 'tips';
+    r.tips.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+    var rb = document.createElement('button'); rb.type = 'button'; rb.className = 'btn alt'; rb.textContent = 'Қайта өту'; rb.style.justifySelf = 'start';
+    rb.addEventListener('click', function () { qi = 0; sc = { a: 0, d: 0, l: 0 }; renderQuiz(); });
+    [cap, h, p1, p2, bars, th, ul, rb].forEach(function (n) { wrap.appendChild(n); });
+    box.appendChild(wrap);
+  }
+  renderQuiz();
+
+  /* ---------- GAMES ---------- */
+  var S = [
+    ['Бала үй тапсырмасын орындамады.', 'Қазір отыр да істе!', 'Мен жаман баламын.', 'Не қиын болды? Бірге қарайық.', 'Маған көмектеседі.'],
+    ['Бала сабаққа кешікті.', 'Мәңгі кешігесің! Ұят емес пе?', 'Мені түсінбейді.', 'Таңертең не қиын болды? Ертеңге бірге жоспар құрайық.', 'Мені тыңдайды.'],
+    ['Бала қате жіберді.', 'Тағы да қателестің!', 'Қателесуден қорқамын.', 'Қате — үйрену сәті. Одан не үйрендік?', 'Қателесуге болады.'],
+    ['Бала досымен ренжісті.', 'Өзің кінәлісің, бар да кешірім сұра.', 'Менің сезімім маңызды емес.', 'Не болды? Ренжігеніңді түсінемін.', 'Мен сенімдімін, айта аламын.'],
+    ['Бала жетістігін мақтана көрсетті.', 'Бұл жеткіліксіз, жақсырақ істе.', 'Қанша істесем де болмайды.', 'Көп еңбектендің! Не көмектесті?', 'Менің еңбегім көрінеді.']
+  ];
+  var vs = $('vs');
+  S.forEach(function (s) {
+    var d = document.createElement('details');
+    var sm = document.createElement('summary'); sm.textContent = s[0]; d.appendChild(sm);
+    var g = document.createElement('div'); g.className = 'vs';
+    [['Қатаң нұсқа', 'bad', s[1], s[2]], ['Қолдаушы нұсқа', 'good', s[3], s[4]]].forEach(function (c) {
+      var col = document.createElement('div');
+      var tg = document.createElement('div'); tg.className = 'tag ' + c[1]; tg.textContent = c[0];
+      var sd = document.createElement('div'); sd.className = 'said'; sd.textContent = '«' + c[2] + '»';
+      var hd = document.createElement('div'); hd.className = 'heard';
+      var bb = document.createElement('b'); bb.textContent = 'Бала естиді: '; hd.appendChild(bb); hd.appendChild(document.createTextNode('«' + c[3] + '»'));
+      col.appendChild(tg); col.appendChild(sd); col.appendChild(hd); g.appendChild(col);
+    });
+    d.appendChild(g); vs.appendChild(d);
+  });
+
+  function praise() {
+    var v = $('deed').value.trim(), box = $('praise'); box.textContent = '';
+    var items = [
+      ['1 · Нақты әрекетті ата', v ? 'Мен байқадым: ' + v + '.' : 'Мен байқадым: …'],
+      ['2 · Күш-жігерді ата', 'Бұл үшін көп еңбектеніп, ойланғаның көрініп тұр.'],
+      ['3 · Сезімін сұра', 'Өзің бұл туралы не ойлайсың, қалай сезінесің?']
+    ];
+    items.forEach(function (it) {
+      var d = document.createElement('div'); var s = document.createElement('small'); s.textContent = it[0];
+      d.appendChild(s); d.appendChild(document.createTextNode(it[1])); box.appendChild(d);
+    });
+  }
+  $('deed').addEventListener('input', praise); praise();
+
+  /* ---------- CHALLENGE ---------- */
+  var T = [
+    ['Күннің ең жақсы сәті', 'Кешкі асқа бір-бірінен бүгінгі ең қызықты оқиғаны сұраңыздар.', 'Тыңдау'],
+    ['Телефонсыз 30 минут', 'Бірге ойын ойнаңыз немесе кітап оқыңыз.', 'Назар'],
+    ['Мақтау күні', 'Баланы нақты әрекеті үшін үш рет мақтаңыз.', 'Мотивация'],
+    ['Рөл ауыстырамыз', 'Бала 15 минут «ата-ана» болып, үй тапсырмасын тексереді.', 'Түсіністік'],
+    ['Қателік — ұстаз', 'Әрқайсыңыз өз қателігін айтып, одан не үйренгеніңізді бөлісіңіз.', 'Қателікке көзқарас'],
+    ['Мұғалімге хат', 'Бала мен ата-ана мұғалімге бір жылы сөз не сұрақ жазыңыздар.', 'Мектеппен байланыс'],
+    ['Отбасылық дәстүр', 'Бірге ұлттық ойын ойнаңыз, тағам әзірлеңіз немесе ертегі айтыңыз.', 'Отбасы бірлігі']
+  ];
+  var KEY = 'ut-challenge', done = [];
+  try { var raw = localStorage.getItem(KEY); if (raw) done = JSON.parse(raw); } catch (e) { done = []; }
+  if (!Array.isArray(done)) done = [];
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+  function renderDays() {
+    var ul = $('days'); ul.textContent = '';
+    T.forEach(function (t, i) {
+      var li = document.createElement('li');
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'check';
+      b.setAttribute('aria-pressed', done.indexOf(i) >= 0 ? 'true' : 'false');
+      var bx = document.createElement('span'); bx.className = 'box'; bx.textContent = done.indexOf(i) >= 0 ? '✓' : String(i + 1);
+      var tx = document.createElement('span');
+      var st = document.createElement('strong'); st.textContent = t[0];
+      var s = document.createElement('span'); s.className = 's'; s.textContent = t[1];
+      var em = document.createElement('em'); em.textContent = t[2];
+      tx.appendChild(st); tx.appendChild(s); tx.appendChild(document.createElement('br')); tx.appendChild(em);
+      b.appendChild(bx); b.appendChild(tx);
+      b.addEventListener('click', function () {
+        var k = done.indexOf(i); if (k >= 0) done.splice(k, 1); else done.push(i);
+        save(); renderDays();
+      });
+      li.appendChild(b); ul.appendChild(li);
+    });
+    var n = done.length;
+    $('cnt').textContent = n + ' / 7';
+    $('pgi').style.width = (n / 7 * 100) + '%';
+    $('pg').setAttribute('aria-valuenow', String(n));
+    $('fin').hidden = n < 7;
+  }
+  $('reset').addEventListener('click', function () { done = []; save(); renderDays(); });
+  renderDays();
+
+  /* ---------- LETTER ---------- */
+  var starters = ['Мен сені жақсы көремін, себебі…', 'Мен сенімен мақтанамын, өйткені…', 'Бүгін маған ең ұнағаны…', 'Кешір, мен кейде…', 'Мен саған уәде беремін…'];
+  var months = ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'];
+  starters.forEach(function (s) {
+    var c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = s;
+    c.addEventListener('click', function () {
+      var t = $('txt'); t.value = (t.value ? t.value.replace(/\s+$/, '') + '\n' : '') + s + ' ';
+      t.focus(); paint();
+    });
+    $('chips').appendChild(c);
+  });
+  var now = new Date();
+  $('pDt').textContent = now.getDate() + ' ' + months[now.getMonth()] + ' ' + now.getFullYear();
+  function paint() {
+    var k = $('kid').value.trim(), m = $('me').value.trim(), t = $('txt').value;
+    $('pTo').textContent = k ? 'Қымбатты ' + k + '!' : 'Қымбатты балам!';
+    var b = $('pBody');
+    if (t.trim()) { b.className = 'body'; b.textContent = t; } else { b.className = 'body ph'; b.textContent = 'Хатыңыз осында көрінеді.'; }
+    $('pFrom').textContent = m ? 'Сені сүйетін ' + m : '';
+  }
+  ['kid', 'me', 'txt'].forEach(function (id) { $(id).addEventListener('input', paint); });
+  paint();
+  $('copy').addEventListener('click', function () {
+    var full = $('pTo').textContent + '\n\n' + $('txt').value + '\n\n' + $('pFrom').textContent;
+    var msg = $('copied');
+    function fallback() { var t = $('txt'); t.focus(); t.select(); msg.textContent = 'Мәтінді таңдап, өзіңіз көшіріңіз.'; }
+    try {
+      navigator.clipboard.writeText(full).then(function () { msg.textContent = 'Көшірілді'; }, fallback);
+    } catch (e) { fallback(); }
+  });
+
+  route();
+})();
+</script>
+<script>
 {
-const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const $=s=>document.querySelector(s);
-requestAnimationFrame(()=>document.body.classList.add('ready'));
+  /* ---------- 3D CHILD + WORDS ---------- */
+  const $ = id => document.getElementById(id);
+  const stage = $('stage'), load = $('load');
+  const P = [
+    [1, 'Не қиын болды? Бірге қарайық.', 'Маған көмектеседі.'],
+    [1, 'Көп еңбектендің! Не көмектесті?', 'Менің еңбегім көрінеді.'],
+    [1, 'Қате — үйрену сәті.', 'Қателесуге болады.'],
+    [1, 'Ренжігеніңді түсінемін.', 'Мен сенімдімін, айта аламын.'],
+    [-1, 'Қазір отыр да істе!', 'Мен жаман баламын.'],
+    [-1, 'Тағы да қателестің!', 'Қателесуден қорқамын.'],
+    [-1, 'Бұл жеткіліксіз, жақсырақ істе.', 'Қанша істесем де болмайды.'],
+    [-1, 'Өзің кінәлісің.', 'Менің сезімім маңызды емес.']
+  ];
+  const START = 0.2;
+  let mood = START, shown = START, hop = 0, flinch = 0, wave = 0, focus = 0, burst = 0;
+  function feel(m) { return m > 0.5 ? 'Қуанышты' : m > 0 ? 'Сабырлы' : m > -0.5 ? 'Мұңды' : 'Қорқып тұр'; }
+  function setMood(v) {
+    mood = Math.max(-1, Math.min(1, v));
+    const pc = Math.round((mood + 1) / 2 * 100);
+    $('moodPc').textContent = pc + '%';
+    $('moodI').style.width = pc + '%';
+    $('moodBar').setAttribute('aria-valuenow', String(pc));
+    $('feel').textContent = feel(mood);
+    $('feel').className = 'feel ' + (mood > 0 ? 'up' : 'down');
+  }
+  function say(p) {
+    const b = $('bubble'); b.hidden = false; b.className = 'bubble ' + (p[0] > 0 ? 'up' : 'down');
+    $('bubbleT').textContent = '«' + p[2] + '»';
+    b.style.animation = 'none'; void b.offsetWidth; b.style.animation = '';
+  }
+  P.forEach(p => {
+    const c = document.createElement('button');
+    c.type = 'button'; c.className = 'chip'; c.textContent = '«' + p[1] + '»';
+    c.addEventListener('click', () => {
+      setMood(mood + (p[0] > 0 ? 0.6 : -0.7));
+      if (p[0] > 0) { hop = 1; burst = 1; } else flinch = 1;
+      focus = 1; say(p);
+      const h = $('heard'); h.textContent = '';
+      const s = document.createElement('small'); s.textContent = 'Бала естиді:';
+      h.appendChild(s); h.appendChild(document.createTextNode('«' + p[2] + '»'));
+      const r = stage.getBoundingClientRect();
+      if (r.bottom < 60 || r.top > innerHeight - 60) stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    $(p[0] > 0 ? 'sayGood' : 'sayBad').appendChild(c);
+  });
+  $('moodReset').addEventListener('click', () => { setMood(START); $('bubble').hidden = true; $('heard').textContent = 'Бала әзірге тыныш. Бір сөйлемді таңдаңыз.'; });
+  setMood(START);
 
-/* ---- scroll: progress bar, header ---- */
-const bar=$('#bar'),hd=$('#hd');let lastY=0;
-function onScroll(){const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${h>0?y/h:0})`;hd.classList.toggle('solid',y>innerHeight*.8);hd.classList.toggle('hide',y>lastY&&y>innerHeight);lastY=y}
-addEventListener('scroll',onScroll,{passive:true});onScroll();
+  function fail() { load.hidden = false; load.textContent = '3D көрініс бұл құрылғыда ашылмады. Сөздер мен шкала бәрібір жұмыс істейді.'; stage.style.cursor = 'default'; }
 
-/* ---- reveal + counters ---- */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
-  e.target.querySelectorAll('[data-n]').forEach(b=>{const n=+b.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1600);b.textContent=Math.round(n*(1-(1-k)**4));if(k<1)requestAnimationFrame(f)};R?b.textContent=n:requestAnimationFrame(f)})}),{threshold:.15});
-const watch=()=>document.querySelectorAll('.rv:not(.in),.el:not(.in)').forEach(el=>io.observe(el));
+  function init() {
+    const T = THREE;
+    const canvas = $('kid3d');
+    const R = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
+    const scene = new T.Scene();
+    const cam = new T.PerspectiveCamera(30, 1, 0.1, 100);
+    scene.add(new T.HemisphereLight(0xffffff, 0xd8e6ea, 1.0));
+    const sun = new T.DirectionalLight(0xffffff, 0.7);
+    sun.position.set(3, 8, 6); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
+    Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 5, bottom: -2, near: 1, far: 20 });
+    scene.add(sun);
+    const rim = new T.DirectionalLight(0xffe2a8, 0.45); rim.position.set(-5, 4, -5); scene.add(rim);
 
-/* ---- hero molecule (benzene) ---- */
-const cv=$('#mol'),cx=cv.getContext('2d');const atoms=[],bonds=[];
-for(let i=0;i<6;i++){const a=i*Math.PI/3;atoms.push({x:Math.cos(a)*1.4,y:Math.sin(a)*1.4,z:0,c:'C'});atoms.push({x:Math.cos(a)*2.5,y:Math.sin(a)*2.5,z:0,c:'H'});bonds.push([i*2,i*2+1,1],[i*2,((i+1)%6)*2,i%2?1:2])}
-let mx=0,my=0,rx=0,ry=0;
-addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5)});
-function drawMol(t){const W=cv.clientWidth,H=cv.clientHeight,d=devicePixelRatio||1;if(cv.width!==W*d){cv.width=W*d;cv.height=H*d}
-  cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,W,H);
-  rx+=((my*.8+.5+Math.sin(t/3000)*.25)-rx)*.05;ry+=((mx*1.2+t/4000)-ry)*.05;
-  const s=Math.min(W,H)/6.6,sc=Math.max(0,1-scrollY/innerHeight*.5);
-  const P=atoms.map(a=>{let x=a.x*Math.cos(ry)+a.z*Math.sin(ry),z=-a.x*Math.sin(ry)+a.z*Math.cos(ry);let y=a.y*Math.cos(rx)-z*Math.sin(rx);z=a.y*Math.sin(rx)+z*Math.cos(rx);const p=4/(4+z*.35);return{X:W/2+x*s*p,Y:H/2+y*s*p,z,p,c:a.c}});
-  cx.globalAlpha=sc;
-  bonds.forEach(([a,b,n])=>{const A=P[a],B=P[b];cx.strokeStyle='rgba(255,255,255,.55)';cx.lineWidth=3;
-    for(let k=0;k<n;k++){const o=(k-(n-1)/2)*7,dx=B.Y-A.Y,dy=A.X-B.X,l=Math.hypot(dx,dy)||1;cx.beginPath();cx.moveTo(A.X+dx/l*o,A.Y+dy/l*o);cx.lineTo(B.X+dx/l*o,B.Y+dy/l*o);cx.stroke()}});
-  [...P].sort((a,b)=>b.z-a.z).forEach(p=>{const r=(p.c==='C'?.42:.27)*s*p.p,g=cx.createRadialGradient(p.X-r*.35,p.Y-r*.35,r*.1,p.X,p.Y,r);
-    if(p.c==='C'){g.addColorStop(0,'#ffd2a6');g.addColorStop(.45,'#ff8a1f');g.addColorStop(1,'#9a3d00')}else{g.addColorStop(0,'#fff');g.addColorStop(.6,'#dfe5ff');g.addColorStop(1,'#7d8ed8')}
-    cx.fillStyle=g;cx.beginPath();cx.arc(p.X,p.Y,r,0,7);cx.fill()});
-  cx.globalAlpha=1}
+    const mat = (c, r = 0.65, extra = {}) => new T.MeshStandardMaterial(Object.assign({ color: c, roughness: r, metalness: 0 }, extra));
+    let kid;
+    const mesh = (g, m, x = 0, y = 0, z = 0, parent) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); o.castShadow = true; o.receiveShadow = true; (parent || kid).add(o); return o; };
 
-/* ---- atom scene ---- */
-const svgNS='http://www.w3.org/2000/svg',atom=$('#atom');
-atom.innerHTML=`<defs><radialGradient id="gn" cx="35%" cy="35%"><stop offset="0" stop-color="#ffd2a6"/><stop offset=".5" stop-color="#ff8a1f"/><stop offset="1" stop-color="#9a3d00"/></radialGradient><radialGradient id="ge" cx="35%" cy="35%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#3a5cff"/></radialGradient></defs>
-<g id="nuc">${[[0,0],[14,8],[-12,10],[6,-14],[-8,-10],[16,-6],[-16,-2],[2,16],[-4,4],[10,2],[-2,-18],[8,14]].map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="13" fill="${i%2?'url(#gn)':'#c9d2f5'}"/>`).join('')}</g>
-<g id="sh" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="1.5"><circle r="100" id="s1"/><circle r="190" id="s2"/></g>
-<g id="els"></g><g id="bd"></g>`;
-const els=$('#els'),bd=$('#bd');
-const eDefs=[[100,0],[100,Math.PI],[190,0],[190,Math.PI/2],[190,Math.PI],[190,Math.PI*1.5]];
-els.innerHTML=eDefs.map(()=>`<circle r="11" fill="url(#ge)"/>`).join('');
-bd.innerHTML=[0,1,2,3].map(()=>`<g><line stroke="var(--fire)" stroke-width="5" stroke-linecap="round"/><circle r="20" fill="#c9d2f5"/><text font-family="Unbounded" font-size="16" font-weight="800" text-anchor="middle" dy="6" fill="#10142a">H</text></g>`).join('');
-const pin1=$('#atom-s'),steps=[...document.querySelectorAll('#atom-s .step')],dots=[...document.querySelectorAll('.dots i')];
-let aP=0,aPs=0,curStep=0;
-function progOf(el){const r=el.getBoundingClientRect(),h=r.height-innerHeight;return h>0?Math.min(1,Math.max(0,-r.top/h)):(r.top<innerHeight*.5?1:0)}
-function drawAtom(t){aPs+=(aP-aPs)*.08;const p=aPs;
-  const eShow=Math.min(1,Math.max(0,(p-.2)/.15)),shell=Math.min(1,Math.max(0,(p-.45)/.15)),bond=Math.min(1,Math.max(0,(p-.72)/.2));
-  $('#nuc').setAttribute('transform',`scale(${1+Math.sin(t/300)*.03+(1-Math.min(1,p*3))*1.3})`);
-  $('#sh').style.opacity=shell;
-  [...els.children].forEach((c,i)=>{const [r,o]=eDefs[i],sp=r===100?1/900:1/1500,a=o+t*sp*(R?0:1);const rr=r*(.35+.65*Math.max(shell,eShow*.6));
-    const vis=i<2?eShow:shell;const outer=i>=2;const bx=Math.cos(o+Math.PI/4)*190,by=Math.sin(o+Math.PI/4)*190;
-    let x=Math.cos(a)*rr,y=Math.sin(a)*rr*(shell?1:.6);if(outer&&bond){x+=(bx*.85-x)*bond;y+=(by*.85-y)*bond}
-    c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('opacity',vis)});
-  [...bd.children].forEach((g,i)=>{const o=eDefs[i+2][1]+Math.PI/4,d=190+60*(1-bond),x=Math.cos(o)*d,y=Math.sin(o)*d;
-    g.style.opacity=bond;g.children[0].setAttribute('x1',Math.cos(o)*40);g.children[0].setAttribute('y1',Math.sin(o)*40);g.children[0].setAttribute('x2',x);g.children[0].setAttribute('y2',y);g.children[1].setAttribute('cx',x);g.children[1].setAttribute('cy',y);g.children[2].setAttribute('x',x);g.children[2].setAttribute('y',y)});
-  const s=Math.min(3,Math.floor(p*4));if(s!==curStep){curStep=s;steps.forEach((e,i)=>e.classList.toggle('on',i===s));dots.forEach((e,i)=>e.classList.toggle('on',i<=s))}}
+    /* podium with the triangle of three pillars */
+    const floor = new T.Group(); scene.add(floor);
+    const pod = new T.Mesh(new T.CylinderGeometry(2.3, 2.45, 0.3, 64), mat(0xffffff, 0.5));
+    pod.position.y = -0.15; pod.receiveShadow = true; floor.add(pod);
+    const ringM = mat(0xd9951a, 0.35, { metalness: 0.3 });
+    const ring = new T.Mesh(new T.TorusGeometry(2.32, 0.05, 12, 96), ringM); ring.rotation.x = Math.PI / 2; floor.add(ring);
+    const tri = new T.Shape(); const tr = 1.9;
+    [90, 210, 330].forEach((a, i) => { const x = Math.cos(a * Math.PI / 180) * tr, y = Math.sin(a * Math.PI / 180) * tr; i ? tri.lineTo(x, y) : tri.moveTo(x, y); });
+    const triM = new T.Mesh(new T.ShapeGeometry(tri), mat(0xfbf0d2, 0.8)); triM.rotation.x = -Math.PI / 2; triM.position.y = 0.006; triM.receiveShadow = true; floor.add(triM);
+    const pillarCols = [0x0b7f99, 0x0e2530, 0xd9951a].map(c => new T.Color(c));
+    const grey = new T.Color(0x9aa5ab);
+    const pillars = [];
+    [90, 210, 330].forEach((a, i) => {
+      const g = new T.Group(); const r = a * Math.PI / 180;
+      g.position.set(Math.cos(r) * tr, 0, -Math.sin(r) * tr);
+      const col = new T.Mesh(new T.CylinderGeometry(0.16, 0.2, 0.9, 24), mat(0xffffff, 0.45)); col.position.y = 0.45; col.castShadow = true; g.add(col);
+      const capM = mat(pillarCols[i].getHex(), 0.4, { emissive: pillarCols[i].getHex(), emissiveIntensity: 0 });
+      const cap = new T.Mesh(new T.SphereGeometry(0.26, 24, 16), capM); cap.position.y = 1.05; cap.castShadow = true; g.add(cap);
+      g.userData = { dir: r, cap, capM, base: pillarCols[i] };
+      floor.add(g); pillars.push(g);
+    });
 
-/* ---- periodic table ---- */
-const SY='H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og'.split(' ');
-const NM='Водород Гелий Литий Бериллий Бор Углерод Азот Кислород Фтор Неон Натрий Магний Алюминий Кремний Фосфор Сера Хлор Аргон Калий Кальций Скандий Титан Ванадий Хром Марганец Железо Кобальт Никель Медь Цинк Галлий Германий Мышьяк Селен Бром Криптон Рубидий Стронций Иттрий Цирконий Ниобий Молибден Технеций Рутений Родий Палладий Серебро Кадмий Индий Олово Сурьма Теллур Иод Ксенон Цезий Барий Лантан Церий Празеодим Неодим Прометий Самарий Европий Гадолиний Тербий Диспрозий Гольмий Эрбий Тулий Иттербий Лютеций Гафний Тантал Вольфрам Рений Осмий Иридий Платина Золото Ртуть Таллий Свинец Висмут Полоний Астат Радон Франций Радий Актиний Торий Протактиний Уран Нептуний Плутоний Америций Кюрий Берклий Калифорний Эйнштейний Фермий Менделевий Нобелий Лоуренсий Резерфордий Дубний Сиборгий Борий Хассий Мейтнерий Дармштадтий Рентгений Коперниций Нихоний Флеровий Московий Ливерморий Теннессин Оганесон'.split(' ');
-const CAT={alk:['Щелочные металлы','#ff5a5f',[3,11,19,37,55,87]],ae:['Щёлочноземельные','#ff8a1f',[4,12,20,38,56,88]],tr:['Переходные металлы','#f2c14e',[]],pt:['Другие металлы','#8fb8a8',[13,31,49,50,81,82,83,84,113,114,115,116]],md:['Полуметаллы','#2ec4b6',[5,14,32,33,51,52]],nm:['Неметаллы','#4c8dff',[1,6,7,8,15,16,34]],hal:['Галогены','#9b7bff',[9,17,35,53,85,117]],ng:['Благородные газы','#c86bfa',[2,10,18,36,54,86,118]],la:['Лантаноиды','#ff7eb6',[]],ac:['Актиноиды','#e0607e',[]]};
-const catOf=z=>{if(z>=57&&z<=71)return'la';if(z>=89&&z<=103)return'ac';for(const k in CAT)if(CAT[k][2].includes(z))return k;return'tr'};
-const PE=[2,10,18,36,54,86,118];
-function pos(z){const p=PE.findIndex(n=>z<=n)+1;const st=p===1?1:PE[p-2]+1,i=z-st;
-  if(z>=57&&z<=71)return{r:9,c:z-57+3,p,g:null};if(z>=89&&z<=103)return{r:10,c:z-89+3,p,g:null};
-  let c;if(p===1)c=z===1?1:18;else if(p<=3)c=i<2?i+1:i+11;else if(p<=5)c=i+1;else c=i<2?i+1:(z>=104?z-104+4:z-72+4);
-  return{r:p,c,p,g:c}}
-const tbl=$('#tbl');let html='';
-for(let z=1;z<=118;z++){const q=pos(z),k=catOf(z);html+=`<button class="el" data-z="${z}" data-k="${k}" style="grid-row:${q.r>7?q.r+1:q.r};grid-column:${q.c};--c:${CAT[k][1]};transition-delay:${R?0:(q.c*18+q.r*30)}ms" aria-label="${NM[z-1]}, ${z}"><small>${z}</small>${SY[z-1]}</button>`}
-tbl.innerHTML=html+`<div class="el in" style="grid-row:6;grid-column:3;--c:${CAT.la[1]};cursor:default;font-size:11px;opacity:.5" aria-hidden="true">57–71</div><div class="el in" style="grid-row:7;grid-column:3;--c:${CAT.ac[1]};cursor:default;font-size:11px;opacity:.5" aria-hidden="true">89–103</div><div class="sep" style="grid-row:8"></div>`;
-const lg=$('#lg');lg.innerHTML=Object.entries(CAT).map(([k,v])=>`<button data-k="${k}" aria-pressed="false" style="--c:${v[1]}"><i></i>${v[0]}</button>`).join('');
-lg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';
-  lg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));tbl.classList.toggle('dim',on);
-  tbl.querySelectorAll('.el[data-k]').forEach(x=>x.classList.toggle('match',on&&x.dataset.k===b.dataset.k));if(on)b.setAttribute('aria-pressed','true')});
-const shellsOf=z=>{const o=[];let n=z;if(z<=20){for(const c of[2,8,8,2]){if(n<=0)break;o.push(Math.min(c,n));n-=c}return o.join(', ')}return null};
-function show(z){const k=catOf(z),q=pos(z),sh=shellsOf(z);tbl.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));tbl.querySelector(`[data-z="${z}"]`).classList.add('sel');
-  $('#info').innerHTML=`<div class="big" style="--c:${CAT[k][1]}"><small>${z}</small>${SY[z-1]}</div><div><h3 style="font-size:28px;margin-bottom:16px">${NM[z-1]}</h3><dl><div><dt>Порядковый номер</dt><dd>${z}</dd></div><div><dt>Протонов в ядре</dt><dd>${z}</dd></div><div><dt>Период</dt><dd>${q.p}</dd></div><div><dt>Группа</dt><dd>${q.g??'3 (f-блок)'}</dd></div><div><dt>Семейство</dt><dd>${CAT[k][0]}</dd></div>${sh?`<div><dt>Электроны по уровням</dt><dd>${sh}</dd></div>`:''}</dl></div>`}
-tbl.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(b)show(+b.dataset.z)});show(6);
+    /* the girl: first-grader in a navy school dress, white collar, two braids with big white bows */
+    kid = new T.Group(); scene.add(kid);
+    const body = new T.Group(); kid.add(body);
+    const skin = mat(0xeab995, 0.55),
+      hairM = mat(0x3a2418, 0.42), shirt = mat(0x243766, 0.7), navyD = mat(0x18264a, 0.6),
+      white = mat(0xffffff, 0.45), bowM = mat(0xffffff, 0.75), tights = mat(0xf4f1ee, 0.8),
+      dark = mat(0x140c08, 0.2), iris = mat(0x6b4226, 0.25), lashM = mat(0x1b100b, 0.5),
+      shoeM = mat(0x1a1a1f, 0.25), gold = mat(0xd9951a, 0.5), lipM = mat(0xd9707c, 0.45),
+      mouthIn = mat(0x8a2a33, 0.6), blush = mat(0xf2949a, 0.8, { transparent: true, opacity: 0.4 }),
+      tearM = mat(0x7cc6e8, 0.15, { transparent: true, opacity: 0.9, emissive: 0x2a7ea8, emissiveIntensity: 0.3 });
+    /* legs in white tights, shoes with a strap */
+    [-1, 1].forEach(s => {
+      const leg = mesh(new T.CylinderGeometry(0.1, 0.085, 0.95, 20), tights, s * 0.15, 0.55, 0);
+      const knee = mesh(new T.SphereGeometry(0.1, 16, 12), tights, s * 0.15, 1.02, 0);
+      const shoe = mesh(new T.SphereGeometry(0.13, 24, 16), shoeM, s * 0.15, 0.07, 0.06); shoe.scale.set(0.95, 0.6, 1.6);
+      const strap = mesh(new T.TorusGeometry(0.09, 0.015, 8, 20), shoeM, s * 0.15, 0.13, 0.04); strap.rotation.y = Math.PI / 2;
+    });
+    const torso = new T.Group(); kid.add(torso);
+    /* dress: one turned profile from hem to shoulders */
+    const prof = [[0.0, 0.9], [0.68, 0.9], [0.66, 0.96], [0.55, 1.2], [0.42, 1.45], [0.34, 1.58], [0.36, 1.72], [0.4, 1.88], [0.38, 1.98], [0.26, 2.06], [0.11, 2.1]].map(p => new T.Vector2(p[0], p[1]));
+    const dress = mesh(new T.LatheGeometry(prof, 48), shirt, 0, 0, 0, torso);
+    const skirtPleats = mesh(new T.TorusGeometry(0.67, 0.025, 8, 64), navyD, 0, 0.93, 0, torso); skirtPleats.rotation.x = Math.PI / 2;
+    const belt = mesh(new T.TorusGeometry(0.35, 0.03, 8, 48), navyD, 0, 1.58, 0, torso); belt.rotation.x = Math.PI / 2;
+    [-1, 1].forEach(s => { const c = mesh(new T.CircleGeometry(0.15, 24, 0, Math.PI), white, s * 0.1, 2.0, 0.22, torso); c.rotation.set(-1.05, 0, s * 0.5 + Math.PI); c.material.side = T.DoubleSide; });
+    [0, 1, 2].forEach(k => mesh(new T.SphereGeometry(0.025, 10, 8), white, 0, 1.88 - k * 0.12, 0.38, torso));
+    mesh(new T.CylinderGeometry(0.09, 0.1, 0.18, 16), skin, 0, 2.15, 0, torso);
+    /* small backpack */
+    const bag = mesh(new T.BoxGeometry(0.62, 0.7, 0.26), gold, 0, 1.62, -0.48, torso);
+    mesh(new T.BoxGeometry(0.42, 0.26, 0.1), mat(0xe9ac3a, 0.5), 0, 1.44, -0.64, torso);
+    [-1, 1].forEach(s => { const st = mesh(new T.BoxGeometry(0.07, 0.04, 0.72), gold, s * 0.2, 2.0, -0.12, torso); st.rotation.x = 0.15; });
+    const arms = [-1, 1].map(s => {
+      const pv = new T.Group(); pv.position.set(s * 0.42, 1.96, 0); torso.add(pv);
+      const sl = mesh(new T.SphereGeometry(0.12, 16, 12), shirt, 0, -0.02, 0, pv);
+      mesh(new T.CylinderGeometry(0.1, 0.085, 0.45, 16), shirt, 0, -0.24, 0, pv);
+      const cuff = mesh(new T.TorusGeometry(0.08, 0.025, 8, 20), white, 0, -0.46, 0, pv); cuff.rotation.x = Math.PI / 2;
+      mesh(new T.CylinderGeometry(0.07, 0.06, 0.36, 16), skin, 0, -0.64, 0, pv);
+      const hand = mesh(new T.SphereGeometry(0.085, 16, 12), skin, 0, -0.86, 0.01, pv); hand.scale.set(0.85, 1.15, 0.7);
+      return pv;
+    });
+    /* head */
+    const head = new T.Group(); head.position.set(0, 2.2, 0); head.scale.setScalar(0.93); torso.add(head);
+    const skull = mesh(new T.SphereGeometry(0.6, 48, 36), skin, 0, 0.6, 0, head); skull.scale.set(0.97, 1.06, 0.98);
+    const jaw = mesh(new T.SphereGeometry(0.42, 32, 24), skin, 0, 0.42, 0.12, head); jaw.scale.set(1, 0.9, 0.95);
+    [-1, 1].forEach(s => mesh(new T.SphereGeometry(0.09, 14, 10), skin, s * 0.59, 0.58, -0.02, head));
+    /* hair: crown, swept fringe with a side parting, back fall */
+    const crown = mesh(new T.SphereGeometry(0.645, 48, 24, 0, Math.PI * 2, 0, Math.PI * 0.5), hairM, 0, 0.64, -0.02, head); crown.rotation.x = -0.28; crown.scale.set(1, 1.05, 1);
+    const fringe = mesh(new T.SphereGeometry(0.635, 40, 16, Math.PI * 0.1, Math.PI * 0.8, Math.PI * 0.16, Math.PI * 0.17), hairM, 0, 0.62, 0.02, head); fringe.rotation.z = -0.12;
+    const back = mesh(new T.SphereGeometry(0.66, 40, 24, Math.PI, Math.PI, 0, Math.PI * 0.82), hairM, 0, 0.64, -0.02, head);
+    const sides = [-1, 1].map(s => { const h = mesh(new T.SphereGeometry(0.3, 20, 16), hairM, s * 0.48, 0.62, -0.12, head); h.scale.set(0.55, 1.1, 1); return h; });
+    /* two braids falling over the shoulders, each with a big white bow */
+    [-1, 1].forEach(s => {
+      for (let k = 0; k < 11; k++) {
+        const f = k / 10, r = 0.105 - f * 0.04;
+        const x = s * (0.5 + f * 0.02) + (k % 2 ? 0.025 : -0.025) * s;
+        const y = 0.42 - f * 0.95, z = -0.22 + Math.sin(f * Math.PI * 0.6) * 0.48;
+        const b = mesh(new T.SphereGeometry(r, 16, 12), hairM, x, y, z, head); b.scale.set(1, 1.2, 1);
+      }
+      mesh(new T.TorusGeometry(0.05, 0.02, 8, 16), white, s * 0.52, -0.5, 0.25, head);
+      const tip = mesh(new T.ConeGeometry(0.07, 0.18, 12), hairM, s * 0.52, -0.62, 0.26, head); tip.rotation.x = Math.PI;
+      const bow = new T.Group(); bow.position.set(s * 0.5, 0.86, -0.12); bow.scale.setScalar(1.45); head.add(bow);
+      for (let k = 0; k < 7; k++) { const loop = mesh(new T.TorusGeometry(0.13, 0.055, 10, 24), bowM, 0, 0, 0, bow); loop.rotation.set(k * 0.9, k * 1.3, k * 0.45); loop.castShadow = false; }
+      mesh(new T.SphereGeometry(0.1, 16, 12), bowM, 0, 0, 0, bow);
+    });
+    /* eyes with lashes */
+    const eyes = [-1, 1].map(s => {
+      const e = new T.Group(); e.position.set(s * 0.21, 0.64, 0.5); e.rotation.y = s * 0.18; head.add(e);
+      const w = mesh(new T.SphereGeometry(0.115, 24, 18), white, 0, 0, 0, e); w.scale.set(1.05, 0.9, 0.5);
+      const ir = mesh(new T.SphereGeometry(0.08, 20, 14), iris, 0, -0.005, 0.035, e); ir.scale.set(1, 1.05, 0.5);
+      mesh(new T.SphereGeometry(0.045, 16, 12), dark, 0, -0.005, 0.06, e).scale.z = 0.5;
+      mesh(new T.SphereGeometry(0.022, 10, 8), white, 0.025, 0.03, 0.08, e);
+      mesh(new T.SphereGeometry(0.011, 8, 6), white, -0.03, -0.03, 0.078, e);
+      const lash = mesh(new T.TorusGeometry(0.112, 0.016, 6, 20, Math.PI), lashM, 0, 0.005, 0.03, e); lash.scale.set(1.08, 0.92, 1);
+      const flick = mesh(new T.ConeGeometry(0.02, 0.08, 6), lashM, s * 0.12, 0.05, 0.02, e); flick.rotation.z = -s * 1.0;
+      const lid = mesh(new T.SphereGeometry(0.122, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), skin, 0, 0, 0, e); lid.scale.set(1.08, 0.95, 0.56);
+      e.userData = { lid, s };
+      return e;
+    });
+    const brows = [-1, 1].map(s => { const b = mesh(new T.TorusGeometry(0.13, 0.014, 6, 16, Math.PI * 0.55), hairM, s * 0.21, 0.73, 0.53, head); b.userData = { base: Math.PI * 0.225 }; return b; });
+    const nose = mesh(new T.SphereGeometry(0.04, 14, 10), mat(0xe2a985, 0.6), 0, 0.5, 0.6, head); nose.scale.set(1, 0.9, 0.8);
+    const cheeks = [-1, 1].map(s => { const c = mesh(new T.SphereGeometry(0.1, 16, 12), blush, s * 0.33, 0.45, 0.46, head); c.scale.z = 0.35; c.castShadow = false; return c; });
+    const mouth = mesh(new T.TorusGeometry(0.075, 0.022, 10, 24, Math.PI), lipM, 0, 0.35, 0.55, head);
+    const grin = mesh(new T.SphereGeometry(0.11, 28, 14, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), mouthIn, 0, 0.37, 0.52, head);
+    const tongue = mesh(new T.SphereGeometry(0.06, 16, 10), mat(0xe8707a, 0.6), 0, 0.3, 0.55, head); tongue.scale.set(1.1, 0.5, 0.5);
+    const tears = [];
+    [-1, 1].forEach(s => { for (let k = 0; k < 2; k++) { const d = mesh(new T.SphereGeometry(0.035, 12, 10), tearM, s * 0.24, 0.55, 0.56, head); d.scale.y = 1.4; d.castShadow = false; d.userData = { s, p: k / 2 }; tears.push(d); } });
 
-/* ---- reaction ---- */
-const rxs=$('#rx');
-const A=[{c:'H',a:[90,110],b:[560,95]},{c:'H',a:[140,110],b:[680,95]},{c:'H',a:[90,310],b:[560,325]},{c:'H',a:[140,310],b:[680,325]},{c:'O',a:[330,210],b:[620,140]},{c:'O',a:[400,210],b:[620,280]}];
-rxs.innerHTML=`<defs><radialGradient id="gO" cx="35%" cy="35%"><stop offset="0" stop-color="#ffd2a6"/><stop offset=".5" stop-color="#ff5a3c"/><stop offset="1" stop-color="#7a1300"/></radialGradient><radialGradient id="gH" cx="35%" cy="35%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#8ea0ff"/></radialGradient><radialGradient id="fl"><stop offset="0" stop-color="#ffd27a"/><stop offset=".4" stop-color="#ff8a1f" stop-opacity=".6"/><stop offset="1" stop-color="#ff8a1f" stop-opacity="0"/></radialGradient></defs>
-<circle id="flash" cx="380" cy="210" r="200" fill="url(#fl)" opacity="0"/>
-<g id="bl" stroke="#ffffff66" stroke-width="6" stroke-linecap="round"><line/><line/><line/><line/><line/><line/><line/></g>
-${A.map(a=>`<g><circle r="${a.c==='O'?38:24}" fill="url(#g${a.c})"/><text font-family="Unbounded" font-weight="800" font-size="${a.c==='O'?24:16}" text-anchor="middle" dy="7" fill="#10142a">${a.c}</text></g>`).join('')}
-<text id="lb1" x="115" y="400" text-anchor="middle" fill="#aab4e8" font-size="16" font-family="Manrope">2 H₂</text><text id="lb2" x="365" y="400" text-anchor="middle" fill="#aab4e8" font-size="16" font-family="Manrope">O₂</text><text id="lb3" x="620" y="400" text-anchor="middle" fill="#ffb877" font-size="16" font-family="Manrope" opacity="0">2 H₂O</text>`;
-const ag=[...rxs.querySelectorAll(':scope>g:not(#bl)')],bl=[...rxs.querySelectorAll('#bl line')];
-const pin2=$('#reaction .pin');let rP=0,rPs=0;
-const ease=x=>x<.5?4*x*x*x:1-(-2*x+2)**3/2;
-function drawRx(t){rPs+=(rP-rPs)*.08;const p=rPs,m=ease(Math.min(1,Math.max(0,(p-.25)/.5)));
-  const P=A.map((a,i)=>{const sh=m>0&&m<1?Math.sin(t/40+i)*4*Math.sin(m*Math.PI):0;const col=(1-m)*Math.min(1,p/.25);
-    let x=a.a[0]+(a.b[0]-a.a[0])*m+sh,y=a.a[1]+(a.b[1]-a.a[1])*m+sh;
-    x+=(380-x)*col*.25*(1-m);y+=(210-y)*col*.25*(1-m);return[x,y]});
-  ag.forEach((g,i)=>g.setAttribute('transform',`translate(${P[i][0]},${P[i][1]})`));
-  const pre=[[0,1],[2,3],[4,5]],post=[[4,0],[4,1],[5,2],[5,3]];
-  [...pre,...post].forEach(([a,b],i)=>{const l=bl[i];l.setAttribute('x1',P[a][0]);l.setAttribute('y1',P[a][1]);l.setAttribute('x2',P[b][0]);l.setAttribute('y2',P[b][1]);l.style.opacity=i<3?1-Math.min(1,m*3):Math.max(0,(m-.7)/.3)});
-  const fl=Math.sin(Math.min(1,Math.max(0,(m-.35)/.5))*Math.PI);$('#flash').setAttribute('opacity',fl*.9);$('#flash').setAttribute('r',160+fl*80);
-  $('#lb1').setAttribute('opacity',1-m);$('#lb2').setAttribute('opacity',1-m);$('#lb3').setAttribute('opacity',m);
-  $('#e1').classList.toggle('on',m<.35);$('#e2').classList.toggle('on',m>=.35&&m<.85);$('#e3').classList.toggle('on',m>=.85);
-  $('#mt').style.width=(m*100)+'%';$('#ms').textContent=m<.05?'Исходные вещества':m<.85?'Связи рвутся, выделяется энергия':'Продукт реакции: вода'}
+    /* stars, hearts and the rain cloud */
+    const stars = new T.Group(); scene.add(stars);
+    const starM = mat(0xf2b544, 0.3, { emissive: 0xd9951a, emissiveIntensity: 0.45, transparent: true });
+    const heartM = mat(0xff6b7d, 0.35, { emissive: 0xd9465a, emissiveIntensity: 0.3, transparent: true });
+    const heartShape = new T.Shape(); heartShape.moveTo(0, -0.12); heartShape.bezierCurveTo(-0.24, 0.04, -0.12, 0.2, 0, 0.08); heartShape.bezierCurveTo(0.12, 0.2, 0.24, 0.04, 0, -0.12);
+    const heartG = new T.ExtrudeGeometry(heartShape, { depth: 0.05, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 2 });
+    for (let i = 0; i < 16; i++) {
+      const s = i % 3 === 0 ? new T.Mesh(heartG, heartM) : new T.Mesh(new T.OctahedronGeometry(0.11), starM);
+      s.userData = { a: i / 16 * Math.PI * 2, r: 1.5 + (i % 3) * 0.25, y: 2.4 + (i % 4) * 0.4 }; stars.add(s);
+    }
+    const cloud = new T.Group(); cloud.position.set(0, 4.3, 0); scene.add(cloud);
+    const cloudM = mat(0x7d8990, 0.9, { transparent: true });
+    [[0, 0, 0, 0.45], [0.5, -0.05, 0, 0.35], [-0.5, -0.05, 0, 0.35], [0.22, 0.22, -0.1, 0.33], [-0.22, 0.2, 0.1, 0.3]].forEach(c => { const m = new T.Mesh(new T.SphereGeometry(c[3], 20, 14), cloudM); m.position.set(c[0], c[1], c[2]); cloud.add(m); });
+    const dropM = mat(0x5b9fc0, 0.3, { transparent: true });
+    const drops = []; for (let i = 0; i < 14; i++) { const d = new T.Mesh(new T.CylinderGeometry(0.02, 0.02, 0.2, 6), dropM); d.userData = { x: ((i % 5) - 2) * 0.22, z: ((i % 3) - 1) * 0.2, p: i / 14 }; cloud.add(d); drops.push(d); }
 
-/* ---- branches & experiments ---- */
-const ic=(d)=>`<svg viewBox="0 0 64 64" fill="none" stroke="var(--fire)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
-const BR=[['Неорганическая','Металлы, соли, кислоты и основания. Всё, что не строится на цепочках углерода: от поваренной соли до ржавчины.',ic('<path d="M24 6h16M28 6v18L12 54a4 4 0 0 0 4 4h32a4 4 0 0 0 4-4L36 24V6"/><path d="M18 42h28"/>')],
-['Органическая','Соединения углерода: сахара, жиры, белки, лекарства, пластмассы. Углерод умеет строить длинные цепи и кольца.',ic('<path d="M32 8l20 12v24L32 56 12 44V20z"/><circle cx="32" cy="32" r="9"/>')],
-['Физическая','Законы, по которым идут реакции: скорость, энергия, равновесие. Здесь химия встречается с физикой и математикой.',ic('<path d="M8 52h48M12 52V12"/><path d="M14 46c10-2 14-30 24-30s10 14 16 14"/>')],
-['Аналитическая','Как узнать, что и сколько находится в веществе. Анализ воды, крови, почвы и пищи.',ic('<circle cx="28" cy="28" r="16"/><path d="M40 40l14 14"/><path d="M20 30h4l3-7 4 12 3-5h4"/>')],
-['Биохимия','Химия живого: как клетка получает энергию, хранит наследственность в ДНК и строит белки.',ic('<path d="M20 6c0 14 24 18 24 32s-24 10-24 20M44 6c0 14-24 18-24 32s24 10 24 20"/><path d="M22 16h20M22 48h20M26 32h12"/>')]];
-$('#br').innerHTML=BR.map(b=>`<article class="card rv">${b[2]}<h3>${b[0]}</h3><p>${b[1]}</p></article>`).join('');
-document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
-const EX=[['Вулкан из соды','NaHCO₃ + CH₃COOH → CH₃COONa + H₂O + CO₂',['Насыпьте 2 ложки соды в стакан.','Добавьте каплю средства для посуды и краситель.','Влейте 50 мл столового уксуса.'],'Кислота разрушает соду, и выделяется углекислый газ. Пузыри газа поднимают пену.','linear-gradient(150deg,#ff8a1f,#d6461c)'],
-['Капустный индикатор','Антоцианы меняют цвет от кислотности',['Порежьте краснокочанную капусту и залейте горячей водой.','Через 15 минут процедите фиолетовый настой.','Добавляйте лимонный сок или раствор соды.'],'В кислоте настой краснеет, в щелочной среде становится зелёно-синим. Так работают индикаторы.','linear-gradient(150deg,#6b5bff,#1d3fd6)'],
-['Невидимые чернила','Лимонная кислота темнеет при нагреве',['Напишите что-нибудь лимонным соком на бумаге.','Дайте высохнуть: текст исчезнет.','Прогрейте лист над тёплой лампой вместе со взрослым.'],'Органические вещества сока обугливаются раньше бумаги, и надпись становится коричневой.','linear-gradient(150deg,#0fa39a,#0d5e7a)']];
-$('#ex').innerHTML=EX.map(e=>`<article class="ex rv" style="--g:${e[4]}"><h3>${e[0]}</h3><code>${e[1]}</code><ol>${e[2].map(s=>`<li>${s}</li>`).join('')}</ol><p>${e[3]}</p></article>`).join('');
-watch();
+    /* drag to turn, click the child to wave */
+    let yaw = 0.3, yawT = 0.3, drag = null, moved = 0, lastMove = 0;
+    const ray = new T.Raycaster(), v2 = new T.Vector2();
+    stage.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; drag = e.clientX; moved = 0; stage.setPointerCapture(e.pointerId); });
+    stage.addEventListener('pointermove', e => { if (drag === null) return; const dx = e.clientX - drag; drag = e.clientX; moved += Math.abs(dx); yawT += dx * 0.012; lastMove = performance.now(); });
+    stage.addEventListener('pointerup', e => {
+      if (drag === null) return; drag = null;
+      if (moved < 6) {
+        const b = canvas.getBoundingClientRect(); v2.set((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1);
+        ray.setFromCamera(v2, cam);
+        if (ray.intersectObject(kid, true).length) { wave = 1; setMood(mood + 0.1); }
+      }
+    });
 
-/* ---- loop ---- */
-let molOn=true;const mio=new IntersectionObserver(es=>molOn=es[0].isIntersecting);mio.observe(cv);
-function loop(t){aP=progOf(pin1);rP=progOf(pin2);if(molOn)drawMol(R?0:t);drawAtom(t);drawRx(t);requestAnimationFrame(loop)}
-requestAnimationFrame(loop);
+    const shirtUp = new T.Color(0x243766), shirtDown = new T.Color(0x7d8f98);
+    let dist = 10.2;
+    function size() {
+      const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
+      R.setSize(w, h, false); cam.aspect = w / h;
+      dist = cam.aspect < 0.8 ? 13 : cam.aspect < 1.2 ? 10.8 : 9.2;
+      cam.updateProjectionMatrix();
+    }
+    const ro = new ResizeObserver(size); ro.observe(stage); size();
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const ease = (k, dt) => 1 - Math.pow(k, dt);
+    let last = performance.now(), t = 0, blink = 2, focusS = 0;
+    function frame(now) {
+      requestAnimationFrame(frame);
+      if (!stage.offsetParent) { last = now; return; }
+      const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt;
+      shown = lerp(shown, mood, still ? 1 : ease(0.05, dt));
+      const happy = Math.max(0, shown), sad = Math.max(0, -shown);
+      stage.style.setProperty('--sad', sad.toFixed(3));
+      stage.style.setProperty('--joy', happy.toFixed(3));
+      /* camera leans in on every reaction */
+      focus = Math.max(0, focus - dt * 0.25); focusS = lerp(focusS, focus > 0 ? 1 : 0, ease(0.1, dt));
+      const d = dist * (1 - 0.28 * focusS);
+      cam.position.set(0, 3.4 + 0.3 * focusS, d); cam.lookAt(0, 1.75 + 0.75 * focusS, 0);
+      if (!drag && !still && now - lastMove > 2500) yawT = lerp(yawT, 0.3 + Math.sin(t * 0.35) * 0.35, ease(0.6, dt));
+      yaw = lerp(yaw, yawT, ease(0.001, dt));
+      kid.rotation.y = yaw; floor.rotation.y = yaw;
+
+      /* jump with a full spin when happy; flinch back when hurt */
+      hop = Math.max(0, hop - dt * 0.9);
+      flinch = Math.max(0, flinch - dt * 1.4);
+      const hp = hop > 0 ? Math.sin((1 - hop) * Math.PI * 2) : 0;
+      kid.position.y = hop > 0 ? Math.abs(hp) * 0.9 : 0;
+      kid.position.z = -Math.sin(flinch * Math.PI) * 0.45;
+      body.rotation.y = hop > 0 ? (1 - hop) * Math.PI * 2 : 0;
+      kid.rotation.y = yaw + (hop > 0 ? (1 - hop) * Math.PI * 2 : 0);
+      const breathe = still ? 0 : Math.sin(t * 2) * 0.015;
+      kid.scale.setScalar(0.95 + happy * 0.1 - sad * 0.14 + breathe - Math.sin(flinch * Math.PI) * 0.08);
+      torso.rotation.x = sad * 0.22;
+      torso.position.z = 0;
+      head.rotation.x = sad * 0.4 - happy * 0.12;
+      head.rotation.z = still ? 0 : Math.sin(t * (1.3 + happy * 3)) * (0.04 + happy * 0.1) * (1 - sad);
+      wave = Math.max(0, wave - dt * 0.45);
+      const cover = sad > 0.6;
+      arms.forEach((a, i) => {
+        const s = i ? 1 : -1;
+        let z = s * (0.14 + happy * 0.3), x = 0;
+        if (happy > 0.5) { z = s * (2.5 + Math.sin(t * 8 + i * Math.PI) * 0.25); }
+        if (cover) { x = -2.45; z = -s * 0.42; }
+        else if (sad > 0.15) { z = s * 0.05; x = 0.15; }
+        if (i === 1 && wave > 0) { z = 2.5 + Math.sin(t * 12) * 0.35; x = 0; }
+        if (hop > 0) z = s * 2.7;
+        a.rotation.z = lerp(a.rotation.z, z, ease(0.0005, dt));
+        a.rotation.x = lerp(a.rotation.x, x, ease(0.0005, dt));
+      });
+      /* face */
+      blink -= dt; const closed = blink < 0.12 && blink > 0;
+      if (blink <= 0) blink = 2 + Math.random() * 3;
+      eyes.forEach((e, i) => {
+        const s = i ? 1 : -1;
+        const lid = e.userData.lid;
+        lid.visible = closed || happy > 0.5;
+        lid.rotation.x = closed ? 0 : -0.35;
+        lid.rotation.z = 0;
+        e.scale.set(1 + sad * 0.15, closed ? 0.15 : 1 + sad * 0.15 - happy * 0.15, 1);
+        e.position.x = s * 0.21;
+      });
+      brows.forEach((b, i) => { const s = i ? 1 : -1; b.rotation.z = b.userData.base + s * (sad * 0.45 - happy * 0.15); b.position.y = 0.73 + happy * 0.04 + sad * 0.02; });
+      const m = shown;
+      mouth.visible = happy < 0.45;
+      mouth.scale.set(1 - sad * 0.2, Math.abs(m) < 0.08 ? 0.1 : -m * 1.3, 1);
+      mouth.position.y = 0.35 + (m < 0 ? -m * 0.03 : 0);
+      grin.visible = tongue.visible = happy >= 0.45;
+      grin.scale.set(1, 0.6 + happy * 0.5, 0.35);
+      cheeks.forEach(c => { c.material.opacity = 0.15 + happy * 0.6; });
+      tears.forEach(d => { const u = d.userData, p = (u.p + t * 0.7) % 1; d.visible = sad > 0.3; d.position.set(u.s * (0.24 + p * 0.1), 0.56 - p * 0.36, 0.56 - p * 0.04); d.material.opacity = Math.min(1, (sad - 0.3) * 3); d.scale.setScalar(0.8 + 0.4 * (1 - p)); });
+      shirt.color.copy(shirtUp).lerp(shirtDown, sad * 0.85);
+      /* three pillars lean when trust falls, glow when it grows */
+      pillars.forEach((g, i) => {
+        const u = g.userData, tilt = sad * 0.38 * (i === 1 ? 1.2 : 1);
+        g.rotation.x = -Math.sin(u.dir) * tilt; g.rotation.z = -Math.cos(u.dir) * tilt;
+        u.cap.position.y = 1.05 + (still ? 0 : Math.sin(t * 1.5 + i * 2.1) * 0.05) + happy * 0.15;
+        u.capM.color.copy(u.base).lerp(grey, sad * 0.8);
+        u.capM.emissiveIntensity = happy * 0.45;
+      });
+      /* stars and cloud */
+      burst = Math.max(0, burst - dt * 0.6);
+      starM.opacity = heartM.opacity = Math.min(1, happy * 1.3); stars.visible = happy > 0.03;
+      stars.children.forEach((s, i) => { const u = s.userData, a = u.a + t * (0.6 + burst), r = u.r * (1 + burst * 0.8); s.position.set(Math.cos(a) * r, u.y + Math.sin(t * 2 + i) * 0.15 + burst * 0.6, Math.sin(a) * r); s.rotation.y = t * 2; s.scale.setScalar(0.4 + happy * 1.0 + burst * 0.5); });
+      cloudM.opacity = Math.min(1, sad * 1.4); dropM.opacity = Math.min(1, sad * 1.3); cloud.visible = sad > 0.03;
+      cloud.position.x = Math.sin(t * 0.7) * 0.15; cloud.scale.setScalar(0.7 + sad * 0.5);
+      drops.forEach(dr => { const u = dr.userData, p = (u.p + t * 1.1) % 1; dr.position.set(u.x, -0.4 - p * 1.7, u.z); });
+      R.render(scene, cam);
+    }
+    requestAnimationFrame(frame);
+    load.hidden = true;
+  }
+
+  function boot() { try { if (!window.THREE) return fail(); init(); } catch (e) { console.error(e); fail(); } }
+  const lib = document.createElement('script');
+  lib.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+  lib.onload = boot; lib.onerror = fail;
+  document.head.appendChild(lib);
+
+  /* presentation: full screen */
+  const fs = $('fs');
+  if (fs) fs.addEventListener('click', () => {
+    try {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else document.documentElement.requestFullscreen().catch(() => { fs.textContent = 'Толық экран қолжетімсіз'; });
+    } catch (e) { fs.textContent = 'Толық экран қолжетімсіз'; }
+  });
+  document.addEventListener('fullscreenchange', () => { if (fs) fs.textContent = document.fullscreenElement ? 'Шығу' : 'Толық экран'; });
+}
+</script>
+<script>
+{
+  /* ---------- MOTION LAYER ---------- */
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(pointer: fine)').matches;
+  const q = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+  /* living background + scroll progress */
+  const au = document.createElement('div'); au.className = 'aurora'; au.innerHTML = '<i></i><i></i><i></i>'; document.body.prepend(au);
+  const pr = document.createElement('div'); pr.className = 'progress'; document.body.appendChild(pr);
+
+  /* hero title split into letters */
+  const h1 = document.querySelector('#home h1');
+  const words = h1.textContent.trim().split(/\s+/); let n = 0;
+  h1.setAttribute('aria-label', h1.textContent.trim());
+  h1.innerHTML = words.map(w => '<span class="wd" aria-hidden="true">' + Array.from(w).map(c => '<span class="ch" style="--i:' + (n++) + '">' + c + '</span>').join('') + '</span>').join(' ');
+  h1.classList.add('split');
+
+  /* intro screen, once per visit */
+  let seen = false; try { seen = sessionStorage.getItem('ut-intro') === '1'; sessionStorage.setItem('ut-intro', '1'); } catch (e) {}
+  function start() { document.body.classList.remove('loading'); requestAnimationFrame(() => h1.classList.add('in')); }
+  if (!still && !seen) {
+    document.body.classList.add('loading');
+    const ov = document.createElement('div'); ov.className = 'intro-screen'; ov.setAttribute('aria-hidden', 'true');
+    ov.innerHTML = '<div><svg viewBox="0 0 220 200"><polygon points="110,22 22,176 198,176"/><circle cx="110" cy="22" r="18" fill="var(--accent)"/><circle cx="22" cy="176" r="18" fill="var(--ink)"/><circle cx="198" cy="176" r="18" fill="var(--gold)"/></svg><div class="w"><span>Үш тірек</span></div></div>';
+    document.body.appendChild(ov);
+    setTimeout(() => { ov.classList.add('out'); setTimeout(start, 250); setTimeout(() => ov.remove(), 1100); }, 1900);
+  } else { start(); }
+
+  /* values marquee after the stage */
+  const vals = ['Сенім', 'Құрмет', 'Қолдау', 'Тыңдау', 'Бірлік', 'Шыдамдылық', 'Мақтау', 'Махаббат'];
+  const mq = document.createElement('div'); mq.className = 'marq'; mq.setAttribute('aria-hidden', 'true');
+  const row = vals.map(v => '<span>' + v + '<b>·</b></span>').join('');
+  mq.innerHTML = '<div>' + row + row + '</div>';
+  const st = document.getElementById('stage'); st.after(mq);
+
+  /* reveal on scroll */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  const sel = '.view > :not(.intro):not(.stage):not(.marq), .three > .pick, details, .rules li, .vs > div';
+  function arm(root) {
+    q(sel, root).forEach((el, i) => {
+      if (el.dataset.rv) return; el.dataset.rv = '1';
+      if (el.parentElement.classList.contains('three')) el.style.setProperty('--d', (Array.prototype.indexOf.call(el.parentElement.children, el) * 110) + 'ms');
+      if (el.matches('.rules li')) el.style.setProperty('--d', (Array.prototype.indexOf.call(el.parentElement.children, el) * 80) + 'ms');
+      if (!still) el.classList.add('rv');
+      io.observe(el);
+    });
+    q('.pillars', root).forEach(el => io.observe(el));
+  }
+  arm(document);
+  if (still) q('.pillars').forEach(el => el.classList.add('in'));
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(nd => { if (nd.nodeType === 1 && nd.closest('#vs')) arm(nd.parentElement || nd); }))).observe(document.getElementById('vs'), { childList: true });
+
+  /* sliding tab pill */
+  const tabs = document.querySelector('.tabs');
+  const pill = document.createElement('span'); pill.className = 'pill'; tabs.prepend(pill); tabs.classList.add('has-pill');
+  function movePill() {
+    const a = tabs.querySelector('[aria-current="page"]'); if (!a) return;
+    pill.style.width = a.offsetWidth + 'px'; pill.style.transform = 'translateX(' + a.offsetLeft + 'px)';
+  }
+  addEventListener('hashchange', () => setTimeout(movePill, 0)); addEventListener('resize', movePill);
+  document.fonts && document.fonts.ready.then(movePill); movePill();
+
+  /* smooth section transitions */
+  if (document.startViewTransition && !still) {
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href^="#"]'); if (!a || e.metaKey || e.ctrlKey) return;
+      const h = a.getAttribute('href'); if (h === location.hash || (h === '#home' && !location.hash)) return;
+      e.preventDefault();
+      document.startViewTransition(() => new Promise(res => {
+        addEventListener('hashchange', () => { res(); }, { once: true });
+        location.hash = h;
+      })).finished.then(movePill);
+    });
+  }
+  addEventListener('hashchange', () => { const v = document.getElementById(location.hash.slice(1)); if (v) arm(v); });
+
+  /* scroll: progress bar and gentle hero parallax */
+  const intro = document.querySelector('#home .intro');
+  let ticking = false;
+  function onScroll() {
+    ticking = false;
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    pr.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
+    if (!still && intro && intro.offsetParent) { const k = Math.min(1, y / 500); intro.style.transform = 'translateY(' + (y * 0.25) + 'px)'; intro.style.opacity = String(1 - k * 0.9); }
+  }
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+
+  /* micro-interactions: cursor light, tilt, magnetic buttons */
+  if (fine && !still) {
+    document.addEventListener('pointermove', e => {
+      const c = e.target.closest && e.target.closest('.card, .rules, .pick, .check, details');
+      if (c) { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }
+      const p = e.target.closest && e.target.closest('.pick');
+      if (p) { const r = p.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; p.style.transform = 'perspective(700px) rotateX(' + (-y * 10) + 'deg) rotateY(' + (x * 12) + 'deg) translateY(-4px)'; }
+      const b = e.target.closest && e.target.closest('.btn');
+      if (b) { const r = b.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2; b.style.transform = 'translate(' + (x * 0.18) + 'px,' + (y * 0.3) + 'px)'; }
+    }, { passive: true });
+    document.addEventListener('pointerout', e => {
+      const p = e.target.closest && e.target.closest('.pick, .btn');
+      if (p && !p.contains(e.relatedTarget)) p.style.transform = '';
+    });
+  }
+}
+</script>
+<script>
+{
+  /* ---------- ROUTINE / MEMO / FEEDBACK / QR ---------- */
+  const $ = id => document.getElementById(id);
+  const store = { get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+  function copyText(text, msgEl, ok) {
+    const done = () => { msgEl.textContent = ok; setTimeout(() => { msgEl.textContent = ''; }, 2500); };
+    const fail = () => { msgEl.textContent = 'Көшіру мүмкін болмады. Мәтінді қолмен белгілеңіз.'; };
+    try { navigator.clipboard.writeText(text).then(done, fail); } catch (e) { fail(); }
+  }
+
+  /* routine */
+  const K = { sleep: ['Ұйқы', '#2B3F6B'], care: ['Күтім', '#9DB4BE'], food: ['Тамақ', '#D9951A'], school: ['Мектеп', '#0B7F99'], study: ['Сабақ, кітап', '#1F8A5B'], play: ['Ойын, серуен', '#F2B544'], family: ['Отбасы', '#E07A86'], gadget: ['Гаджет', '#8A97A0'] };
+  const PRESET = [['07:00', 'Ояну, жуыну', 'care'], ['07:20', 'Таңғы ас', 'food'], ['07:45', 'Мектепке жол', 'care'], ['08:00', 'Мектеп', 'school'], ['12:30', 'Түскі ас', 'food'], ['13:15', 'Демалыс, серуен', 'play'], ['15:00', 'Үй тапсырмасы, үзіліспен', 'study'], ['16:00', 'Үйірме', 'play'], ['17:30', 'Еркін ойын', 'play'], ['18:30', 'Кешкі ас', 'food'], ['19:00', 'Отбасымен әңгіме', 'family'], ['19:45', 'Гаджет', 'gadget'], ['20:15', 'Кітап оқу', 'study'], ['20:45', 'Ұйқыға дайындық', 'care'], ['21:00', 'Ұйқы', 'sleep']];
+  const ADD = [['Ояну', 'care'], ['Тамақ', 'food'], ['Мектеп', 'school'], ['Үй тапсырмасы', 'study'], ['Кітап оқу', 'study'], ['Серуен', 'play'], ['Спорт, үйірме', 'play'], ['Отбасымен уақыт', 'family'], ['Гаджет', 'gadget'], ['Ұйқы', 'sleep']];
+  let R = store.get('ut-routine', null);
+  if (!Array.isArray(R) || !R.length) R = PRESET.map(r => r.slice());
+  const mins = t => { const m = /^(\d{1,2}):(\d{2})$/.exec(t || ''); return m ? (+m[1]) * 60 + (+m[2]) : 0; };
+  const hm = m => (m >= 60 ? Math.floor(m / 60) + ' сағ' : '') + (m % 60 ? (m >= 60 ? ' ' : '') + (m % 60) + ' мин' : '');
+  function segs() {
+    const s = R.map((r, i) => ({ r, i, m: mins(r[0]) })).sort((a, b) => a.m - b.m);
+    return s.map((x, k) => { const nx = s[(k + 1) % s.length]; let d = nx.m - x.m; if (d <= 0) d += 1440; if (s.length === 1) d = 1440; return Object.assign(x, { d }); });
+  }
+  function renderRoutine(focusIdx) {
+    const S = segs();
+    /* bar from 06:00 to 06:00 */
+    const bar = $('rtBar'); bar.textContent = '';
+    const start = 360; const parts = [];
+    S.forEach(x => { let a = x.m, b = x.m + x.d; [[a, b], [a + 1440, b + 1440], [a - 1440, b - 1440]].forEach(([p, q]) => { const lo = Math.max(p, start), hi = Math.min(q, start + 1440); if (hi > lo) parts.push([lo, hi, x.r[2], x.r[1]]); }); });
+    parts.sort((a, b) => a[0] - b[0]).forEach(p => { const i = document.createElement('i'); i.style.flexGrow = String(p[1] - p[0]); i.style.background = (K[p[2]] || K.care)[1]; i.title = p[3]; bar.appendChild(i); });
+    const tk = document.createElement('div'); tk.className = 'ticks'; ['06', '12', '18', '00', '06'].forEach(t => { const s = document.createElement('span'); s.textContent = t; tk.appendChild(s); }); bar.appendChild(tk);
+    const lg = $('rtLegend'); lg.textContent = '';
+    Object.keys(K).forEach(k => { if (!R.some(r => r[2] === k)) return; const s = document.createElement('span'); const i = document.createElement('i'); i.style.background = K[k][1]; s.appendChild(i); s.appendChild(document.createTextNode(K[k][0])); lg.appendChild(s); });
+    /* checks */
+    const tot = k => S.filter(x => x.r[2] === k).reduce((a, x) => a + x.d, 0);
+    const longest = k => S.filter(x => x.r[2] === k).reduce((a, x) => Math.max(a, x.d), 0);
+    const sl = tot('sleep'), gd = tot('gadget'), st = S.filter(x => x.r[2] === 'study' && /тапсырма/i.test(x.r[1])).reduce((a, x) => Math.max(a, x.d), 0), fm = tot('family'), pl = tot('play');
+    const C = [
+      [sl >= 540 && sl <= 720, sl ? 'Ұйқы: ' + hm(sl) + (sl < 540 ? '. Аз, 9–12 сағат ұсынылады.' : sl > 720 ? '. Тым көп болуы мүмкін.' : '. Жақсы.') : 'Ұйқы блогы жоқ. Ұйқы уақытын қосыңыз.'],
+      [gd <= 60, gd ? 'Гаджет: ' + hm(gd) + (gd > 60 ? '. Шамамен 1 сағатқа дейін қысқартыңыз.' : '. Шектен аспайды.') : 'Гаджетсіз күн. Өте жақсы.'],
+      [st <= 60, st ? 'Үй тапсырмасы: ' + hm(st) + (st > 60 ? '. Қысқа бөліктерге бөліп, үзіліс жасаңыз.' : '. Ыңғайлы ұзақтық.') : 'Үй тапсырмасы блогы жоқ.'],
+      [fm >= 10, fm ? 'Отбасымен уақыт: ' + hm(fm) + '. Күніне 10 минут телефонсыз тыңдау ережесі сақталды.' : 'Отбасымен әңгімеге уақыт қосыңыз, тым болмаса 10 минут.'],
+      [pl >= 60, pl ? 'Ойын мен қозғалыс: ' + hm(pl) + (pl < 60 ? '. Көбірек серуен қосыңыз.' : '. Жақсы.') : 'Ойын мен серуенге уақыт қосыңыз.']
+    ];
+    const ch = $('rtChecks'); ch.textContent = '';
+    C.forEach(c => { const d = document.createElement('div'); const b = document.createElement('b'); b.className = c[0] ? 'ok' : 'warn'; b.textContent = c[0] ? '✓' : '!'; const p = document.createElement('span'); p.textContent = c[1]; d.appendChild(b); d.appendChild(p); ch.appendChild(d); });
+    /* list */
+    const ul = $('rtList'); ul.textContent = '';
+    S.forEach(x => {
+      const li = document.createElement('li'); li.style.animationDelay = '0s';
+      const dot = document.createElement('i'); dot.style.background = (K[x.r[2]] || K.care)[1];
+      const t = document.createElement('input'); t.type = 'time'; t.value = x.r[0]; t.setAttribute('aria-label', x.r[1] + ' уақыты');
+      t.addEventListener('change', () => { if (!t.value) return; R[x.i][0] = t.value; save(); renderRoutine(); });
+      const n = document.createElement('input'); n.type = 'text'; n.value = x.r[1]; n.setAttribute('aria-label', 'Блок атауы');
+      n.addEventListener('change', () => { R[x.i][1] = n.value.trim() || x.r[1]; save(); renderRoutine(); });
+      const del = document.createElement('button'); del.type = 'button'; del.className = 'rt-del'; del.textContent = '×'; del.setAttribute('aria-label', x.r[1] + ' блогын өшіру');
+      del.addEventListener('click', () => { R.splice(x.i, 1); save(); renderRoutine(); });
+      li.appendChild(dot); li.appendChild(t); li.appendChild(n); li.appendChild(del); ul.appendChild(li);
+      if (focusIdx === x.i) setTimeout(() => t.focus(), 0);
+    });
+  }
+  function save() { store.set('ut-routine', R); }
+  ADD.forEach(a => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = '+ ' + a[0]; c.addEventListener('click', () => { R.push(['12:00', a[0], a[1]]); save(); renderRoutine(R.length - 1); }); $('rtAdd').appendChild(c); });
+  $('rtReset').addEventListener('click', () => { R = PRESET.map(r => r.slice()); save(); renderRoutine(); });
+  $('rtCopy').addEventListener('click', () => copyText('Баланың күн тәртібі\n' + segs().map(x => x.r[0] + '  ' + x.r[1]).join('\n'), $('rtMsg'), 'Көшірілді'));
+  renderRoutine();
+  setTimeout(() => $('rtList').classList.add('nofx'), 1500);
+
+  /* memo */
+  $('memoCopy').addEventListener('click', () => {
+    const s = $('sheet'); const parts = ['ҮШ ТІРЕК: ата-анаға жадынама'];
+    s.querySelectorAll('.sheet-g > div').forEach(d => { parts.push('\n' + d.querySelector('h3').textContent); d.querySelectorAll('li').forEach((li, i) => { const sx = li.querySelector('s'); parts.push((i + 1) + '. ' + (sx ? 'Айтпаңыз: ' + sx.textContent + ' Айтыңыз: ' + li.lastChild.textContent.trim() : li.textContent.trim())); }); });
+    copyText(parts.join('\n'), $('memoMsg'), 'Көшірілді. Чатқа қойыңыз.');
+  });
+
+  /* feedback: kept on this device, so it works on a shared laptop at the door */
+  const PARTS = ['3D бала және сөздің күші', 'Тест', 'Ойындар', '7 күндік челлендж', 'Сиқырлы хат', 'Күн тәртібі', 'Жадынама'];
+  let rate = 0, picked = [];
+  const starSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
+  for (let i = 1; i <= 5; i++) {
+    const b = document.createElement('button'); b.type = 'button'; b.innerHTML = starSvg; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', i + ' / 5'); b.setAttribute('aria-checked', 'false');
+    b.addEventListener('click', () => { rate = i; $('fbStars').querySelectorAll('button').forEach((x, k) => { x.classList.toggle('on', k < i); x.setAttribute('aria-checked', String(k === i - 1)); }); });
+    $('fbStars').appendChild(b);
+  }
+  PARTS.forEach(p => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = p; c.setAttribute('aria-pressed', 'false'); c.addEventListener('click', () => { const on = c.getAttribute('aria-pressed') !== 'true'; c.setAttribute('aria-pressed', String(on)); picked = on ? picked.concat(p) : picked.filter(x => x !== p); }); $('fbParts').appendChild(c); });
+  let last = null;
+  function answerText(a) { return 'Жиналыс туралы пікір\nБаға: ' + a.rate + ' / 5\nҰнаған бөлім: ' + (a.parts.join(', ') || '—') + '\nКелесі тақырып: ' + (a.next || '—') + (a.q ? '\nСұрақ: ' + a.q : ''); }
+  function renderSum() {
+    const all = store.get('ut-feedback', []); if (!Array.isArray(all) || !all.length) { $('fbSum').hidden = true; return; }
+    $('fbSum').hidden = false;
+    const avg = all.reduce((a, x) => a + (+x.rate || 0), 0) / all.length;
+    $('fbSumN').textContent = 'Осы құрылғыдағы жауаптар: ' + all.length + '. Орташа баға: ' + avg.toFixed(1) + ' / 5.';
+    const bars = $('fbSumBars'); bars.textContent = '';
+    PARTS.map(p => [p, all.filter(x => (x.parts || []).indexOf(p) >= 0).length]).sort((a, b) => b[1] - a[1]).forEach(([p, n], k) => {
+      const row = document.createElement('div'); row.className = 'bar-row'; row.style.gridTemplateColumns = 'minmax(0,180px) 1fr 44px';
+      const s = document.createElement('span'); s.textContent = p;
+      const tr = document.createElement('div'); tr.className = 'track'; const i = document.createElement('i'); i.style.width = (n / all.length * 100) + '%'; if (k === 0 && n) i.className = 'top'; tr.appendChild(i);
+      const b = document.createElement('b'); b.textContent = String(n);
+      row.appendChild(s); row.appendChild(tr); row.appendChild(b); bars.appendChild(row);
+    });
+    const ul = $('fbSumNext'); ul.textContent = '';
+    all.filter(x => x.next).slice(-6).forEach(x => { const li = document.createElement('li'); li.textContent = x.next; ul.appendChild(li); });
+  }
+  $('fbForm').addEventListener('submit', e => {
+    e.preventDefault();
+    if (!rate) { $('fbMsg').textContent = 'Алдымен жұлдызшамен бағалаңыз.'; return; }
+    last = { rate, parts: picked.slice(), next: $('fbNext').value.trim(), q: $('fbQ').value.trim(), at: new Date().toLocaleString() };
+    const all = store.get('ut-feedback', []); (Array.isArray(all) ? all : []).push(last); store.set('ut-feedback', Array.isArray(all) ? all : [last]);
+    $('fbForm').hidden = true; $('fbDone').hidden = false; $('fbMsg').textContent = '';
+    $('fbDoneT').textContent = 'Пікіріңіз осы құрылғыда сақталды. Мұғалімге жіберу үшін жауапты көшіріп, сынып чатына қойыңыз.';
+    renderSum();
+  });
+  $('fbCopy').addEventListener('click', () => { if (last) copyText(answerText(last), $('fbDoneT'), 'Көшірілді. Енді сынып чатына қойыңыз.'); });
+  $('fbAgain').addEventListener('click', () => {
+    rate = 0; picked = []; $('fbForm').reset();
+    $('fbStars').querySelectorAll('button').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-checked', 'false'); });
+    $('fbParts').querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', 'false'));
+    $('fbForm').hidden = false; $('fbDone').hidden = true;
+  });
+  renderSum();
+
+  /* QR slide */
+  const ov = $('qrOv'); let back = null;
+  function openQr() { back = document.activeElement; ov.hidden = false; $('qrClose').focus(); }
+  function closeQr() { ov.hidden = true; if (back) back.focus(); }
+  $('qrBtn').addEventListener('click', openQr);
+  $('qrClose').addEventListener('click', closeQr);
+  ov.addEventListener('click', e => { if (e.target === ov) closeQr(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !ov.hidden) closeQr(); });
 }
 </script>
 </body>
